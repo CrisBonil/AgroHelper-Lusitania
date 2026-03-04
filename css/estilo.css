@@ -1,0 +1,103 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #003432 0%, #022F2C 100%);
+  min-height: 100vh;
+  color: #E8EEEE;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,52,50,0.95);
+  backdrop-filter: blur(20px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 50px;
+  width: auto;
+  }
+
+.logo img { width: 50px; height: auto; }
+
+.user-info { display: flex; gap: 1rem; align-items: center; }
+
+.btn-logout {
+  background: linear-gradient(135deg, #4ED1A5, #022F2C);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.menu-principal {
+  padding: 120px 2rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.menu-item {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  border: 1px solid rgba(78,209,165,0.2);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.menu-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(224,162,45,0.3);
+  border-color: #E0A22D;
+}
+
+.icon { 
+  font-size: 4rem; 
+  margin-bottom: 1rem; 
+}
+
+.menu-item h3 { 
+  font-size: 1.8rem; 
+  margin-bottom: 0.5rem;
+  color: #E0A22D;
+}
+
+.menu-item.deshabilitado {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+}
+.menu-item.deshabilitado::after {
+  content: 'Pronto';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}

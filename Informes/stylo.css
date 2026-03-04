@@ -1,0 +1,279 @@
+      * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    background: #d1fae5; /* verde muy claro */
+    color: #111827;
+  }
+
+  /* Barra superior */
+  #topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: #003432ff; /* verde oscuro #064e3b */
+    color: #f9fafb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  #topbar {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+  }
+
+  #logoImg {
+    height: 40px;
+  }
+
+  .logo {
+    display: flex;
+    height: 40px;
+  }
+
+  .main-nav a {
+    margin-right: 1rem;
+    color: #bbf7d0;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  .main-nav a.active {
+    font-weight: 600;
+    border-bottom: 2px solid #facc15; /* amarillo */
+    padding-bottom: 0.15rem;
+  }
+
+  .user-info span {
+    margin-right: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .user-info button {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    border: none;
+    background: #f97316;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Layout principal centrado con “card” */
+  #report-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 0;
+    height: calc(100vh - 56px); /* alto menos la barra */
+    padding: 1rem 1.5rem;
+  }
+
+  /* Menú lateral */
+  #report-sections {
+    background: #003432ff; /* verde muy oscuro */
+    color: #e5e7eb;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    margin-right: 1rem;
+    overflow-y: auto;
+  }
+
+  #report-sections h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    color: #a7f3d0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .section-toggle {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.7rem;
+    margin-bottom: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid #065f46;
+    background: #022c22;
+    color: #e5e7eb;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
+  }
+
+  .section-toggle:hover {
+    background: #064e3b;
+    transform: translateY(-1px);
+  }
+
+  .section-toggle.active {
+    background: #10b981;
+    border-color: #a3e635;
+    color: #022c22;
+    font-weight: 600;
+  }
+
+  /* Contenido principal en “tarjeta” centrada */
+  #report-content {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+
+  /* Bloque de filtros */
+  #report-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    background: #ecfdf5;
+    padding: 0.9rem 1.2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #bbf7d0;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 150px;
+  }
+
+  .filter-group label {
+    font-size: 0.78rem;
+    color: #065f46;
+    font-weight: 500;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    border: 1px solid #a7f3d0;
+    background: #ffffff;
+  }
+
+  /* Acciones centradas */
+  #report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+  }
+
+  #report-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #report-actions-right {
+    display: flex;
+    align-items: center;
+  }
+
+  #report-actions .primary {
+    background: #facc15; /* amarillo */
+    color: #78350f;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+
+  #report-actions .secondary {
+    background: #fef9c3; /* amarillo muy claro */
+    color: #854d0e;
+    border: 1px solid #facc15;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .export-buttons button {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 0.35rem;
+    color: #065f46;
+  }
+
+  /* Vista previa centrada visualmente */
+  #report-preview {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 0.75rem;
+    border: 1px solid #bbf7d0;
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(15, 118, 110, 0.12);
+  }
+
+  #report-preview h2 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+    color: #064e3b;
+  }
+
+  #empty-message {
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+    background: #f3f4f6;
+    border-radius: 0.75rem;
+    border: 1px dashed #d1d5db;
+    text-align: center;
+  }
+
+  .report-section {
+    margin-top: 1rem;
+  }
+
+  .report-section h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: #065f46;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .report-table thead {
+    background: #ecfdf5;
+  }
+
+  .report-table th,
+  .report-table td {
+    border: 1px solid #e5e7eb;
+    padding: 0.4rem 0.45rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .report-table th {
+    font-weight: 600;
+    color: #065f46;
+  }
+
+  .report-table tbody tr:nth-child(even) {
+    background: #f9fafb;
+  }
