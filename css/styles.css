@@ -1,11 +1,12 @@
 
 body {
     background-color: #003432ff;
-    background-image: url("/imgs/Logo\ AgroHelper_LE_upscale_balanced_x4_light_ai_70.jpg");
-    background-size:  contain;
+    background-image: url("../imgs/LogoAgroHelperBackGround.png");
+    background-size:  50px;
     background-repeat: no-repeat;
     background-position: center center;
     background-attachment: fixed;
+    
 }
 
 .titulos{
@@ -16,6 +17,8 @@ body {
    margin-left: 20px;     /* tu margen deseado */
     margin-top: 20px;
 }
+
+
 
 .fila-formulario {
     display: flex;
@@ -34,6 +37,32 @@ body {
     width: 320px;
 }
 
+.contain1 {
+    display: flex;
+    flex-wrap: wrap; /* permite varias columnas */
+    justify-content: flex-start;
+    gap: 20px; /* espacio entre columnas */
+}
+
+
+.fila-formulario1 {
+    display: flex;
+    align-items: center;
+    flex: 1 1 150px; 
+    gap: 2px;
+    margin-bottom: 15px;
+}
+
+.fila-formulario1 label {
+    width: 4em;        /* ancho fijo */
+    text-align: left;
+    color: #E8EEEE;
+    font-weight: 500;
+}
+.fila-formulario1 .grupo {
+    width: 220px;
+}
+
 .btn-logout {
   background: linear-gradient(135deg, #4ED1A5, #022F2C);
   color: white;
@@ -44,6 +73,27 @@ body {
   transition: all 0.3s;
 }
 
+.btn-logout:hover {
+     background: linear-gradient(135deg, #e65116, #583f2b)!important;
+     color: white;
+     cursor: pointer;
+}
+
+.texto-foto{
+    text-align:center;
+    color:#888;
+    font-size:20px;
+    margin-top:8px;
+}
+
+#mensajeSistema {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  font-weight: bold;
+}
 
 .pestañas{
 background-color: #E0A22D;
@@ -119,14 +169,20 @@ margin-top: 20px;
 }
 
 .datos-empleado {
-    max-width: 520px;
+    margin-left: 1em;
+    max-width: 1520px;
+}
+
+.form {
+  margin-left: 1em;
 }
 
 .foto-empleado img {
-    width: 200px;      /* tamaño correcto */
+    width: 400px;      /* tamaño correcto */
     height: auto;
     border-radius: 18px;
-    border: 2px solid #4ED1A5;
+    margin-left: 6em;
+    
 }
 #estadoFoto {
     color: #FFFFFF;
@@ -239,6 +295,132 @@ button {
   color: #E8EEEE;
 }
 
+.modal-accion-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  width: 320px;
+  margin: auto;
+  margin-top: 10%;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-accion-box h3 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.modal-accion-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.acciones-modal {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+body.modo-oscuro .modal-accion-box {
+  background: #ffffff; /* mantenemos blanco como el otro modal */
+  color: #2c3e50;
+}
+
+body.modo-oscuro .modal-accion-box h3 {
+  color: #2c3e50;
+}
+
+body.modo-oscuro .modal-accion-box textarea {
+  color: #2c3e50;
+  background: #fff;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-confirmacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0,0,0,0.5);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background: #1e1e1e;
+    color: white;
+
+    padding: 20px 30px;
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.modal-botones {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-cancelar {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-confirmar {
+    background-color: #ffca28;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-confirmar:hover {
+    background-color: #ffd54f;
+}
+
+#tituloModalAsignacion {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: black
+}
+
+
+
+#infoActual {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
 .main-nav a {
   margin-right: 12px;
   color: #E8EEEE;          /* casi blanco verdoso */
@@ -257,6 +439,306 @@ button {
   color: #4ED1A5;
 }
 
+/* 🔷 CONTENEDOR (por si quieres que se vean mejor organizadas) */
+#contenedorNoAsignadas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 🧩 MINI TARJETAS PRO */
+.mini-tarea {
+  background: linear-gradient(145deg, #6ebce69f, #354f52);
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 150px;
+  max-width: 180px;
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(4px);
+
+  transition: all 0.25s ease;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ EFECTO HOVER PRO */
+.mini-tarea:hover {
+  transform: translateY(-4px) scale(1.02);
+  border: 1px solid rgba(241, 196, 15, 0.6);
+  box-shadow:
+    0 0 10px rgba(241, 196, 15, 0.4),
+    0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* 💡 EFECTO LUZ DESLIZANTE (pro level) */
+.mini-tarea::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+  transition: all 0.5s;
+}
+
+.mini-tarea:hover::before {
+  left: 100%;
+}
+
+/* 📝 TEXTO */
+.mini-tarea strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+    font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+
+/* 🌙 MODO OSCURO */
+body.modo-oscuro #bolsilloNoAsignadas {
+  color: #ffffff;
+}
+
+.mini-tarea small {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.mini-tarea strong,   
+.mini-tarea small {
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+}
+
+/* 🎯 INDICADOR DE PRIORIDAD (barra lateral) */
+.mini-tarea::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  border-radius: 10px 0 0 10px;
+}
+
+/* 🔴 Alta */
+.mini-tarea.alta::after {
+  background: #e74c3c;
+}
+
+/* 🟡 Media */
+.mini-tarea.media::after {
+  background: #f1c40f;
+}
+
+/* 🟢 Baja */
+.mini-tarea.baja::after {
+  background: #2ecc71;
+}
+
+.prioridad {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.prioridad-baja { background: #4CAF50; }
+.prioridad-media { background: #FFC107; }
+.prioridad-alta { background: #FF9800; }
+.prioridad-urgente { background: #F44336; }
+
+.modal-imagen {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 60px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.contenido-modal {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* 🔹 Estilo base */
+.estado {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* 🟡 Pendiente */
+.estado-Pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* 🔵 En progreso */
+.estado-En-Progreso {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+/* 🟢 Completada */
+.estado-Completada {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.estado {
+    transition: 0.2s ease;
+}
+
+.estado:hover {
+    transform: scale(1.05);
+}
+
+body.modo-claro .card-evidencia {
+    border: 1px solid #ddd;
+    font-size: 18px;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    margin-left: 2em;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color:black;
+    background-color: #acc7b2;
+    width: 90%;
+}
+
+body.modo-oscuro .card-evidencia {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 18px;
+    padding: 10px;
+    margin-bottom: 10px;
+    margin-left: 2em;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color:white;
+    background-color: #045c59;
+    width: 90%;
+}
+
+.img-evidencia {
+    width: 450px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.info-evidencia {
+    flex: 1;
+}
+
+.info-panel {
+  background: #f8f9fb;
+  border-left: 5px solid #2ecc71;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin: 10px 0;
+
+  font-family: Arial, sans-serif;
+  color: #2c3e50;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.info-panel .titulo {
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.info-panel .tarea {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.info-panel .accion {
+  font-size: 13px;
+  color: #555;
+}
+
+.info-panel.asignar {
+  border-left-color: #3498db;
+}
+
+.info-panel.reasignar {
+  border-left-color: #f39c12;
+}
+
+.form-asignacion {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8f9fb;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.form-asignacion label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.form-asignacion select,
+.form-asignacion textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+body.modo-oscuro .form-asignacion {
+  background: #ffffff;
+  color: #2c3e50;
+}
+
+body.modo-oscuro .form-asignacion label,
+body.modo-oscuro .form-asignacion select,
+body.modo-oscuro .form-asignacion textarea {
+  color: #2c3e50;
+}
 
 
 /* ==== Lateral izquierdo tipo panel ==== */
@@ -331,6 +813,10 @@ button {
   min-width: 180px;
 }
 
+body.modo-oscuro {
+  color: #E8EEEE; 
+}
+
 .filtro-item label {
   color: #E8EEEE;
   font-size: 12px;
@@ -366,6 +852,53 @@ button {
   background-color: rgba(0, 0, 0, 0.25);
 }
 
+.tabla-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.timeline-historial {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ITEM DEL TIMELINE */
+.item-historial {
+  background: rgba(0,0,0,0.2);
+  border-left: 3px solid #4ED1A5;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* ACTIVIDAD RECIENTE */
+.actividad-reciente {
+  font-size: 16px;
+  padding: 8px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 6px;
+  color: #FFD166;
+  text-shadow:
+  -1px -1px 0 #000,
+  1px -1px 0 #000,
+  -1px  1px 0 #000,
+  1px  1px 0 #000;
+}
+
+.descripcion-panel {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid #4ED1A5;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
 /* Tablas report-table - Bordes y estructura */
 .report-table {
   width: 100%;
@@ -383,6 +916,237 @@ button {
   border-bottom: 1px solid rgba(255,255,255,0.2);
   color: #E8EEEE;
 }
+body.modo-oscuro .fila-activa {
+  box-shadow: 0 0 10px #F2C94C;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+body.modo-claro .fila-activa {
+  box-shadow: 0 0 10px #003432ff;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+
+.fila-activa {
+  position: relative;
+  overflow: hidden;
+
+}
+
+
+#mensajeAdminOperario {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  margin-left: 5em;
+  font-weight: 500;
+  font-size: 20px;
+  width: fit-content;
+}
+
+.toast {
+  position: fixed;
+  top: 70px; /* 👈 ajusta según la altura de tu header */
+  left: 0;
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: all 0.3s ease;
+
+  z-index: 999999;
+}
+
+/* cuando se muestra */
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* tipos */
+.toast.ok {
+  background: #2ecc71; /* verde */
+}
+
+.toast.error {
+  background: #e74c3c; /* rojo */
+}
+
+.toast.info {
+  background: #3498db; /* azul */
+}
+
+.fila-activa td {
+  position: relative;
+  z-index: 1;
+}
+
+body.modo-oscuro .fila-activa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(242, 201, 76, 0.18);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+
+body.modo-claro .fila-activa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 214, 0, 0.28);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+
+
+
+
+.paginacion {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+
+
+.layout-admin {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* IZQUIERDA */
+.col-izquierda {
+  flex: 1;
+  min-width: 0; /* evita overflow raro */
+}
+
+/* DERECHA (PANEL FIJO) */
+.col-derecha {
+  width: 350px;
+  flex-shrink: 0;
+}
+.layout-tareas-admin {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* columnas */
+.layout-operario {
+  display: flex;
+  gap: 20px; /* 🔥 separación real */
+  align-items: flex-start;
+}
+
+/* IZQUIERDA */
+.col-izquierda {
+  flex: 1;
+  min-width: 0;
+}
+
+/* DERECHA */
+.col-derecha {
+  width: 360px;
+  flex-shrink: 0;
+
+  /* 👇 ESTILO PRO */
+  border: 1px solid #4ED1A5;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+#archivoEvidenciaTarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.input-file-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+#archivoEvidenciaTarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.descripcion-corta {
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-descripcion-contenido {
+  background: white;
+  color: black;
+
+  max-width: 600px;
+
+  margin: 80px auto;
+  padding: 20px;
+
+  border-radius: 10px;
+
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* PANEL DERECHO VISUAL */
+.col-derecha {
+  background: rgba(0,0,0,0.1);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* 📱 móvil */
+@media (max-width: 768px) {
+  .layout-tareas-admin {
+    flex-direction: column;
+  }
+
+  .col-izquierda,
+  .col-derecha {
+    flex: 1 1 100%;
+  }
+}
+.layout-admin .tabla-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+  border: 1px solid #4ED1A5; /* opcional para que se vea bonito */
+}
+
+.layout-admin .tabla-scroll thead th {
+  position: sticky;
+  top: 0;
+  background-color: #003432ff;
+  z-index: 2;
+}
+
+/* PANEL SCROLL */
+.col-derecha .caja-panel {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+
+#resumenCanceladas{
+  color: red;
+}
+
 
 body.modo-oscuro .report-table th {
   background: rgba(6, 78, 59, 0.8);  /* Verde oscuro header */
@@ -484,8 +1248,8 @@ body.modo-claro .report-table th {
 
 body.modo-oscuro {
   background-color: #003432ff;
-  background-image: url("/imgs/Logo AgroHelper_LE_upscale_balanced_x4_light_ai_70.jpg");
-  background-size: contain;
+  background-image: url("../imgs/LogoAgroHelperBackGround.png");
+  background-size: 550px;
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
@@ -549,6 +1313,13 @@ body.modo-claro .btn-logout {
   cursor: pointer;
   transition: all 0.3s;
 }
+
+body.modo-claro .btn-logout :hover {
+   background: linear-gradient(135deg, #4ED1A5, #022F2C);
+  color: white;
+  cursor: pointer;
+}
+
 body.modo-oscuro .specialCase{
   color: #E8EEEE;
 }

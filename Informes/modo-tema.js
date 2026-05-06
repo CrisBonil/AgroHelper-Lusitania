@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // cerrar sesion
   salir.addEventListener("click", () => {
-    window.location.href = '../index.html';
+    window.location.href = '../index.php';
   })
   
 

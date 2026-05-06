@@ -15,30 +15,45 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => loginBox.classList.add('visible'), 1800);
   };
 
-  // 2. SHAKE + VALIDACIÓN + ROJO
-  formLogin.onsubmit = (e) => {
+  // 2. SHAKE + VALIDACIÓN + ROJO 
+  formLogin.onsubmit = async (e) => {
     e.preventDefault();
     
     const usuario = inputs[0].value.trim();
     const pass = inputs[1].value.trim();
     
-    if(usuario && pass) {
-      // ✅ OK
-      console.log('✅ Login OK');
-      setTimeout(() => {
-        window.location.href = 'pantallaPrincipal/index.html';
-      }, 800);
-    } else {
-  // ❌ ROJO + PLACEHOLDER + SHAKE
-  inputs.forEach(input => {
-    if(input.value.trim() === "") {
-      input.value = ''; // ← LIMPIA valor
-      input.classList.add('inputError');
-      input.placeholder = 'Este Campo es Obligatorio'; // ← AHORA SÍ cambia
-    } else {
-      input.classList.remove('inputError');
+   if(usuario && pass) {
+
+  try {
+    const resp = await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/login.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: usuario,
+        password: pass
+      })
+    });
+
+    const data = await resp.json();
+
+if (data.success) {
+  if (data.rol == 6) {
+    window.location.href = '/ProyectoAgroHelperLusitania/pantallaPrincipal/indexAdmin.php';
+  } else {
+    window.location.href = '/ProyectoAgroHelperLusitania/pantallaPrincipal/index.php';
+  }
+} else {
+      mostrarError(data.message);
+      console.log("el error es:",  data);
+      
     }
-  });
+
+  } catch(error){
+    console.error("Error en login:", error);
+  }
+
+}
+
   
   // SHAKE
   loginBox.classList.add('login-error');
@@ -47,6 +62,20 @@ document.addEventListener('DOMContentLoaded', () => {
   inputs[0].focus();
 }
 
-  };
-});
+function mostrarError(msg){
+  loginBox.classList.add('login-error');
+
+  inputs.forEach(input => {
+    input.classList.add('inputError');
+    input.value = '';
+  });
+
+  setTimeout(() => {
+    loginBox.classList.remove('login-error');
+  }, 500);
+
+  console.log(msg);
+}
+
+  });
 

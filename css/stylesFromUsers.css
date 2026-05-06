@@ -1,0 +1,405 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================= */
+/* BODY + BACKGROUND */
+/* ========================= */
+
+
+/* MODO OSCURO */
+body.modo-oscuro {
+    background-color: #003432ff;
+    background-image: url("../imgs/LogoAgroHelperBackGround.png");
+    background-size: 550px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    color: #E8EEEE;
+}
+
+/* MODO CLARO */
+body.modo-claro {
+    background-color: #a8d5c2;
+    color: #003432;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+#topbar {
+    background-color: #003432;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    position: relative; 
+}
+
+/* LOGO */
+.logoImg {
+    width: 250px;
+}
+
+/* NAV */
+.main-nav a {
+    color: #E8EEEE;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+    color: #4ED1A5;
+}
+
+.main-nav a.active {
+  border-bottom: 2px solid #F2C94C;
+  padding-bottom: 2px;
+  color: #4ED1A5;
+}
+/* USUARIO */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* BOTÓN LOGOUT */
+.btn-logout {
+   background: linear-gradient(135deg, #4ED1A5, #022F2C);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+     background: linear-gradient(135deg, #e65116, #583f2b)!important;
+     color: white;
+     cursor: pointer;
+}
+
+/* ========================= */
+/* TÍTULOS */
+/* ========================= */
+
+.titulos {
+    color: #4ED1A5;
+    margin: 20px;
+    font-size: 28px;
+}
+
+/* ========================= */
+/* FORMULARIO */
+/* ========================= */
+
+.contain1 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px;
+}
+
+.fila-formulario1 {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fila-formulario1 label {
+    font-weight: bold;
+}
+
+.grupo {
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    width: 280px;
+}
+
+/* BOTÓN PRINCIPAL */
+.pestañas {
+    background-color: #E0A22D;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #003432;
+    font-weight: bold;
+    display: inline-block;
+    margin: 20px;
+    border: none;
+}
+
+.mensaje-ok {
+    display: inline-block; /* 🔥 clave */
+    
+    background: linear-gradient(135deg, #fff6cc, #ffe082);
+    color: #5c4b00;
+    border: 1px solid #ffd54f;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    padding: 12px 20px;
+    border-radius: 10px;
+
+    margin-top: 15px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+#mensajesUsuarios {
+    position: fixed;       /* 🔥 clave */
+    top: 170px;             /* distancia desde arriba */
+    left: 50%;             /* centro horizontal */
+    transform: translateX(-50%); /* centra perfectamente */
+
+    z-index: 1000;         /* encima de todo */
+}
+
+#mensajesUsuarios {
+    animation: aparecer 0.3s ease;
+}
+
+.usuario-inactivo {
+    background-color: #2a2a2a; /* gris oscuro si estás en modo oscuro */
+    opacity: 0.6;
+}
+
+.usuario-inactivo:hover {
+    opacity: 0.8;
+}
+
+.btn-inactivar {
+    background-color: #ff4d4d;
+}
+
+.btn-activar {
+    background-color: #4caf50;
+}
+
+.modal-confirmacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0,0,0,0.5);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background: #1e1e1e;
+    color: white;
+
+    padding: 20px 30px;
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.modal-botones {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-cancelar {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-confirmar {
+    background-color: #ffca28;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-confirmar:hover {
+    background-color: #ffd54f;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.fila-seleccionada {
+    background-color: rgba(255, 193, 7, 0.356) !important; /* amarillo más fuerte */
+    transition: all 0.3s ease;
+}
+
+.pestañas:hover {
+    background-color: #F2C94C;
+    cursor: pointer;
+}
+
+/* BOTÓN PEQUEÑO (modo tema) */
+.pestañas-small {
+    background-color: #E0A22D;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #003432;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ========================= */
+/* TABLA */
+/* ========================= */
+
+.usuarios-tabla-contenedor {
+    margin: 20px;
+    overflow-x: auto;
+}
+
+.usuarios-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* HEADER TABLA */
+.usuarios-tabla thead {
+    background-color: #003432;
+}
+
+.usuarios-tabla th {
+    padding: 12px;
+    text-align: center;
+    color: #E8EEEE;
+}
+
+/* FILAS */
+.usuarios-tabla td {
+    padding: 10px;
+    text-align: center;
+}
+
+/* EFECTO CEBRA */
+.usuarios-tabla tbody tr:nth-child(even) {
+    background-color: rgba(255,255,255,0.05);
+}
+
+.usuarios-tabla tbody tr:nth-child(odd) {
+    background-color: rgba(0,0,0,0.2);
+}
+
+/* HOVER */
+.usuarios-tabla tbody tr:hover {
+    background-color: rgba(78, 209, 165, 0.3);
+    cursor: pointer;
+}
+
+/* ========================= */
+/* MODO CLARO TABLA */
+/* ========================= */
+
+body.modo-claro .usuarios-tabla thead {
+    background-color: #4ED1A5;
+}
+
+body.modo-claro .usuarios-tabla th {
+    color: #003432;
+}
+
+body.modo-claro .usuarios-tabla tbody tr:nth-child(even) {
+    background-color: #e8f5f0;
+}
+
+body.modo-claro .usuarios-tabla tbody tr:nth-child(odd) {
+    background-color: #d4ebe3;
+}
+
+body.modo-claro .usuarios-tabla tbody tr:hover {
+    background-color: #bde5d8;
+}
+
+body.modo-claro .btn-logout {
+   background: linear-gradient(135deg, #e65116, #583f2b);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+body.modo-claro .btn-logout :hover {
+   background: linear-gradient(135deg, #4ED1A5, #022F2C);
+  color: white;
+  cursor: pointer;
+}
+
+/* ========================= */
+/* BOTONES ACCIONES */
+/* ========================= */
+
+.usuarios-btn {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin: 2px;
+}
+
+/* EDITAR */
+.usuarios-editar {
+    background-color: #E0A22D;
+    color: #003432;
+}
+
+.usuarios-editar:hover {
+    background-color: #F2C94C;
+}
+
+/* ACTIVAR / INACTIVAR */
+.usuarios-estado {
+    background-color: #4ED1A5;
+    color: #003432;
+}
+
+.usuarios-estado:hover {
+    background-color: #3bbf95;
+}
+
+/* ========================= */
+/* MENSAJES */
+/* ========================= */
+
+#mensajesUsuarios {
+    margin: 20px;
+    font-weight: bold;
+}
