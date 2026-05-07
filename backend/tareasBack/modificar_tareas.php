@@ -19,20 +19,19 @@ function buscarTarea($conexion){
 $criterio = $_GET["criterio"] ?? "";
 $valor = $_GET["valor"] ?? "";
 
- $criteriosValidos = ["nombre","Descripcion","Prioridad","Estado","id_tarea"];
+ $criteriosValidos = ["nombre","Descripcion","Prioridad","Estado","id_Tarea"];
 
     if(!in_array($criterio, $criteriosValidos)){
         echo json_encode([]);
         exit;
     }
 
-    $sql = "SELECT tareas.*, tipo_tarea.nombre AS nombre_tipo
-            FROM tareas
-            LEFT JOIN tipo_tarea 
-            ON tareas.id_tipo = tipo_tarea.id_tipo
-            WHERE LOWER(tareas.Estado) = 'pendiente'
-            AND LOWER (tareas.$criterio) LIKE LOWER(?)
-            ORDER BY tareas.nombre ASC";
+$sql = "SELECT tareas.*, tipo_tarea.nombre AS nombre_tipo
+        FROM tareas
+        LEFT JOIN tipo_tarea 
+        ON tareas.id_tipo = tipo_tarea.id_tipo
+        WHERE LOWER(tareas.$criterio) LIKE LOWER(?)
+        ORDER BY tareas.nombre ASC";
 
 $stmt = $conexion->prepare($sql);
 
@@ -97,10 +96,12 @@ if(isset($_FILES["imagen"]) && $_FILES["imagen"]["error"] == 0){
 $carpetaDestino = "../../uploads/peticionTareas/";
 $nombreUnico = time() . "_" . $_FILES["imagen"]["name"];
 $rutaFinal = $carpetaDestino . $nombreUnico;
-move_uploaded_file($_FILES["imagen"]["tmp_name"], $rutaFinal);
-$fotoActual = $nombreUnico;
-}
 
+move_uploaded_file($_FILES["imagen"]["tmp_name"], $rutaFinal);
+
+// 🔥 guardar ruta relativa correcta
+$fotoNombre = "uploads/peticionTareas/" . $nombreUnico;
+}
 if($fotoNombre){
 
 $sql = "UPDATE tareas SET 

@@ -133,7 +133,13 @@ if(
     tarea.imagen.trim() !== "" &&
     tarea.imagen !== "null"
 ){
-    foto = tarea.imagen;
+
+    // 🔥 Compatibilidad con imágenes viejas y nuevas
+    if(tarea.imagen.includes("uploads/")){
+        foto = tarea.imagen;
+    } else {
+        foto = "uploads/peticionTareas/" + tarea.imagen;
+    }
 }
 
 fotoTarea.innerHTML = `
