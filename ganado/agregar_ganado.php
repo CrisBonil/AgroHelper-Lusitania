@@ -28,7 +28,9 @@ requireAdmin();
       </nav>
 
       <div class="user-info">
-  <span>Admin</span>
+        <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
   <button id="btnToggleModo" class="pestañas-small">
     Modo claro
   </button>
@@ -49,7 +51,7 @@ requireAdmin();
       $mensaje = "Ya existe un Animal con ese Numero de Identificacion";
     }
 
-  }
+  } 
 ?>
   
   <?php if($mensaje != "") : ?>
@@ -80,14 +82,14 @@ requireAdmin();
 
         <div class="fila-formulario" >
           <label>Sexo:</label>
-          <select id="sexo" name="sexo" class="grupo campoPersona" required>
+          <select id="sexo" name="sexo" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
           <option value="1">Hembra</option>
           <option value="2">Macho</option>
           </select>
         </div>
 
-        <div class="fila-formulario" required>
+        <div class="fila-formulario">
           <label>Raza:</label>
         <select id="raza" name="raza" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
@@ -111,7 +113,7 @@ requireAdmin();
 
         <div class="fila-formulario" >
           <label>Activo:</label>
-          <select id="activo" name="activo" class="grupo campoPersona" required>
+          <select id="activo" name="activo" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
           <option value="1">Sí</option>
           <option value="2">No</option>
@@ -120,7 +122,7 @@ requireAdmin();
         
         <div class="fila-formulario" >
           <label>Estado:</label>
-          <select id="estado" name="estado" class="grupo campoPersona" required>
+          <select id="estado" name="estado" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
           <option value="1">Sano</option>
           <option value="2">Enfermo</option>
@@ -142,7 +144,7 @@ requireAdmin();
 
         <div class="fila-formulario" >
           <label>Origen:</label>
-          <select id="origen" name="origen" class="grupo campoPersona" required>
+          <select id="origen" name="origen" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
           <option value="1">Nacido Aquí</option>
           <option value="2">Cedido</option>
@@ -162,6 +164,7 @@ requireAdmin();
     <div id="mensajesGlobales"></div>
     <script src="../js/ganadoJS/guardar_ganado.js"></script> 
     <script src="../Informes/modo-tema.js"></script>
+    <script src="../js/notifications.js"></script>
     
 </body>
 </html>

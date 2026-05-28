@@ -45,9 +45,13 @@ if ($id_asignacion) {
 } else {
 
     // 🔄 COMPATIBILIDAD CON ADMIN
-    $sqlCheck = "SELECT Id_Asignacion, Estado_Asignacion, id_Tarea 
-                 FROM asignaciones 
-                 WHERE id_Tarea = ? AND id_empleado = ?";
+    $sqlCheck = "SELECT Id_Asignacion, Estado_Asignacion, id_Tarea
+                FROM asignaciones
+                WHERE id_Tarea = ?
+                AND id_empleado = ?
+                AND Estado_Asignacion IN ('Asignada', 'En Progreso')
+                ORDER BY Id_Asignacion DESC
+                LIMIT 1;";
 
     $stmtCheck = $conexion->prepare($sqlCheck);
     $stmtCheck->bind_param("ii", $id_tarea, $id_empleado);

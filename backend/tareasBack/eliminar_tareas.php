@@ -53,16 +53,20 @@ function buscarTarea($conexion){
 
     // ==========================
     // QUERY BASE
-    // ==========================
-    $baseSQL = "SELECT tareas.*, tipo_tarea.nombre AS nombre_tipo
+            // ==========================
+            $baseSQL = "
+                SELECT DISTINCT tareas.*, tipo_tarea.nombre AS nombre_tipo
                 FROM tareas
                 LEFT JOIN tipo_tarea
-                ON tareas.id_tipo = tipo_tarea.id_tipo";
+                    ON tareas.id_tipo = tipo_tarea.id_tipo
+                LEFT JOIN asignaciones
+                    ON tareas.id_Tarea = asignaciones.id_Tarea
+            ";
 
     // ==========================
     // FILTRO POR ESTADO
     // ==========================
-    $where = [];
+   $where[] = "asignaciones.id_Tarea IS NULL";
     $params = [];
     $types = "";
 
@@ -118,29 +122,40 @@ function buscarTarea($conexion){
 function eliminarTarea($conexion){
 
     $id = $_POST["id_Tarea"] ?? null;
-    $accion = $_POST["accion"] ?? "desactivar";
 
     if(!$id){
         respuesta(false, "ID no recibido");
     }
 
-    // 🔧 Estado correcto y consistente
-    $nuevoEstado = ($accion === "reactivar") ? "Pendiente" : "Completada";
+    // ==========================
+    // VALIDAR SI YA FUE ASIGNADA
+    // ==========================
+    $sqlCheck = "SELECT COUNT(*) AS total 
+                 FROM asignaciones 
+                 WHERE id_Tarea = ?";
 
-    $sql = "UPDATE tareas SET Estado = ? WHERE id_Tarea = ?";
+    $stmtCheck = $conexion->prepare($sqlCheck);
+    $stmtCheck->bind_param("i", $id);
+    $stmtCheck->execute();
+
+    $resultado = $stmtCheck->get_result();
+    $fila = $resultado->fetch_assoc();
+
+    if($fila["total"] > 0){
+        respuesta(false, "No se puede eliminar: la tarea ya fue asignada");
+    }
+
+    // ==========================
+    // DELETE REAL
+    // ==========================
+    $sql = "DELETE FROM tareas WHERE id_Tarea = ?";
     $stmt = $conexion->prepare($sql);
-    $stmt->bind_param("si", $nuevoEstado, $id);
+    $stmt->bind_param("i", $id);
 
     if($stmt->execute()){
-
-        $mensaje = ($accion === "reactivar") 
-            ? "Tarea reactivada correctamente" 
-            : "Tarea completada correctamente";
-
-        respuesta(true, $mensaje);
-
+        respuesta(true, "Tarea eliminada correctamente");
     } else {
-        respuesta(false, "Error al actualizar", $stmt->error);
+        respuesta(false, "Error al eliminar", $stmt->error);
     }
 }
 ?>

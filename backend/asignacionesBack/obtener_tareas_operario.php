@@ -16,21 +16,26 @@ error_log("USER AGENT: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'NO UA'));
 
 $id_empleado = $_SESSION['id_empleado'];
 error_log("==== ANTES DEL SQL ====");
+$mostrarHistorial = isset($_GET['historial']) && $_GET['historial'] == 1;
+$filtroEstado = $mostrarHistorial
+    ? ""
+    : "AND a.Estado_Asignacion IN ('Asignada', 'En Progreso')";
+
 $sql = "SELECT 
     a.id_Asignacion,
     t.id_Tarea,
     t.nombre AS nombre_tarea,
     t.Descripcion AS Descripcion,
-    t.Estado,
+    a.Estado_Asignacion AS Estado,
     t.Fecha_Limite,
     t.Prioridad,
+    t.imagen,
 
     e.nombres AS nombre_empleado,
     e.Apellidos AS apellido_empleado,
 
     u.Username,
 
--- Última acción
 (
     SELECT h.accion
     FROM historial_asignaciones h
@@ -39,7 +44,6 @@ $sql = "SELECT
     LIMIT 1
 ) AS ultima_accion,
 
--- Última fecha
 (
     SELECT h.fecha
     FROM historial_asignaciones h
@@ -48,7 +52,6 @@ $sql = "SELECT
     LIMIT 1
 ) AS ultimo_cambio,
 
--- Último autor
 (
     SELECT CONCAT(e2.nombres, ' ', e2.Apellidos)
     FROM historial_asignaciones h
@@ -64,7 +67,7 @@ INNER JOIN tareas t ON a.id_Tarea = t.id_Tarea
 INNER JOIN empleados e ON e.id_empleado = a.id_empleado
 INNER JOIN usuarios u ON u.id_empleado = e.id_empleado
 WHERE a.id_empleado = ?
-AND a.Estado_Asignacion != 'Cancelada'
+$filtroEstado
 ORDER BY t.Fecha_Limite ASC";
 
 $stmt = $conexion->prepare($sql);
@@ -79,6 +82,13 @@ $result = $stmt->get_result();
 $tareas = [];
 
 while ($row = $result->fetch_assoc()) {
+
+    $path = "../../uploads/peticionTareas/" . $row['imagen'];
+
+    if (!empty($row['imagen']) && !file_exists($path)) {
+        $row['imagen'] = null;
+    }
+
     $tareas[] = $row;
 }
 error_log("RESULTADOS ENVIADOS: " . count($tareas));

@@ -14,7 +14,9 @@ requireOperario();
   <header class="header">
       <img src="../imgs/homeReal.svg" alt="AgroHelper" class="logo">
     <div class="user-info">
-      <span>Bienvenido, Admin</span>
+            <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
       <button id="btnLogout" class="btn-logout">🚪 Salir</button>
     </div>
   </header>
@@ -33,6 +35,6 @@ requireOperario();
     </div>
   </nav>
 
-  <script src="../js/principal.js"></script>
+  <script src="../js/auth.js"></script>
 </body>
 </html>

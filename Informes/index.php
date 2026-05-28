@@ -26,7 +26,9 @@ requireAdmin();
      </button>
     </nav>
     <div class="app-header-user">
-      <span>Admin</span>
+            <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
       <button id="btnLogout" class="btn-logout">Cerrar sesión</button>
     </div>
   </header>

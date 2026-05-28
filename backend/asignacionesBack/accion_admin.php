@@ -17,19 +17,26 @@ if(!$idAsignacion || !$accion || !$motivo){
 
 
 
-$sqlCheck = "SELECT Estado_Asignacion FROM asignaciones WHERE Id_Asignacion = ?";
+$sqlCheck = "SELECT Estado_Asignacion, id_Tarea
+             FROM asignaciones
+             WHERE Id_Asignacion = ?";
 $stmtCheck = $conexion->prepare($sqlCheck);
 $stmtCheck->bind_param("i", $idAsignacion);
 $stmtCheck->execute();
+
 $result = $stmtCheck->get_result();
 $fila = $result->fetch_assoc();
 
 if (!$fila) {
-    echo json_encode(["success" => false, "mensaje" => "Asignación no encontrada"]);
+    echo json_encode([
+        "success" => false,
+        "mensaje" => "Asignación no encontrada"
+    ]);
     exit;
 }
 
 $estadoActual = $fila["Estado_Asignacion"];
+$idTarea = $fila["id_Tarea"];
 
 // 🔒 VALIDACIONES DE NEGOCIO
 
@@ -49,14 +56,6 @@ if ($accion === "reabrir" && $estadoActual !== "Cancelada") {
     exit;
 }
 
-if ($accion === "reasignar" && $estadoActual === "Cancelada") {
-    echo json_encode([
-        "success" => false,
-        "mensaje" => "No puedes reasignar una tarea cancelada"
-    ]);
-    exit;
-}
-
 // Definir estado según acción
 if ($accion === "cancelar") {
     $nuevoEstado = "Cancelada";
@@ -66,16 +65,25 @@ else if ($accion === "reabrir") {
     $nuevoEstado = "Asignada";
     $accionTexto = "Reapertura";
 }  
-else if ($accion === "reasignar") {
-    $nuevoEstado = $estadoActual;
-    $accionTexto = "Reasignación";
-} else {
-    $accionTexto = "Acción";
+ else {
+    echo json_encode([
+        "success" => false,
+        "mensaje" => "Acción inválida"
+    ]);
+    exit;
 }
 // 1. Actualizar estado
 $sql = "UPDATE asignaciones 
         SET Estado_Asignacion = ? 
         WHERE Id_Asignacion = ?";
+
+        $sqlTarea = "UPDATE tareas
+             SET Estado = ?
+             WHERE Id_Tarea = ?";
+
+$stmtTarea = $conexion->prepare($sqlTarea);
+$stmtTarea->bind_param("si", $nuevoEstado, $idTarea);
+$stmtTarea->execute();
 
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("si", $nuevoEstado, $idAsignacion);

@@ -16,6 +16,7 @@ let idBusquedaActual = 0;
 let timeoutBusqueda;
 
 
+
 // =============================
 // FUNCION BUSCAR TAREA
 // =============================
@@ -47,8 +48,8 @@ datosActuales = datos;
 datosTarea.innerHTML = "";
 
 if(!Array.isArray(datos)){
-datosTarea.innerHTML = "Error en la respuesta del servidor";
-return;
+    showMessage("Error en la respuesta del servidor", "error");
+    return;
 }
 
 if(datos.length === 0){
@@ -88,7 +89,8 @@ activarClicks();
 
 })
 .catch(error=>{
-console.error("Error en búsqueda:",error);
+    console.error("Error en búsqueda:", error);
+    showMessage("No se pudo realizar la búsqueda", "error");
 });
 
 }
@@ -156,7 +158,25 @@ fotoTarea.style.display = "block";
 });
 
 }
+function marcarError(input, mensaje) {
+    input.classList.add("inputError");
 
+    // guardar placeholder original
+    if (!input.dataset.placeholderOriginal) {
+        input.dataset.placeholderOriginal = input.placeholder;
+    }
+
+    input.value = "";
+    input.placeholder = mensaje;
+}
+function limpiarError(input) {
+    input.classList.remove("inputError");
+
+    if (input.dataset.placeholderOriginal !== undefined) {
+        input.placeholder = input.dataset.placeholderOriginal;
+    }
+}
+ 
 
 // =============================
 // BOTON BUSCAR
@@ -218,58 +238,72 @@ btnGuardar.style.display = "inline-block";
 });
 
 
+function validarTarea() {
+
+    let valido = true;
+
+    const campos = document.querySelectorAll(".campoPersona");
+
+    campos.forEach(campo => {
+
+        limpiarError(campo);
+
+        if (campo.type === "file") return;
+
+        if (!campo.value || !campo.value.trim()) {
+            marcarError(campo, "Este campo es obligatorio");
+            valido = false;
+        }
+    });
+
+    return valido;
+}
+
 // =============================
 // BOTON GUARDAR
 // =============================
-btnGuardar.addEventListener("click", () => {
+btnGuardar.addEventListener("click", (e) => {
 
-if(!tareaSeleccionada){
-alert("No hay tareas seleccionadas");
-return;
+if (!validarTarea()) {
+    showMessage("Completa los campos obligatorios", "warning");
+    return;
 }
 
-const formData = new FormData();
+    const formData = new FormData();
 
-formData.append("id_Tarea", tareaSeleccionada);
-formData.append("id_tipo", document.getElementById("tipoTarea").value);
-formData.append("nombre", document.getElementById("nombre").value);
-formData.append("Descripcion", document.getElementById("descripcion").value);
-formData.append("Fecha_Limite", document.getElementById("fechaLimite").value);
-formData.append("Prioridad", document.getElementById("prioridad").value);
+    formData.append("id_Tarea", tareaSeleccionada);
+    formData.append("id_tipo", document.getElementById("tipoTarea").value);
+    formData.append("nombre", document.getElementById("nombre").value);
+    formData.append("Descripcion", document.getElementById("descripcion").value);
+    formData.append("Fecha_Limite", document.getElementById("fechaLimite").value);
+    formData.append("Prioridad", document.getElementById("prioridad").value);
 
-const foto = document.getElementById("inputFoto").files[0];
+    const foto = document.getElementById("inputFoto").files[0];
 
-if(foto){
-formData.append("imagen", foto);
-}
+    if (foto) {
+        formData.append("imagen", foto);
+    }
 
-fetch("../backend/tareasBack/modificar_tareas.php", {
-method: "POST",
-body: formData
-})
-.then(res => res.json())
-.then(data => {
+    fetch("../backend/tareasBack/modificar_tareas.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
 
-console.log(data);
-
-if(data.success){
-alert(data.mensaje);
-}else{
-alert("Error: " + data.mensaje);
-}
-
-})
-.catch(error => {
-console.error("Error en fetch:", error);
-});
-
-});
-
-
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
+        console.log(data);
+            
+    if (data.success) {
+        showMessage(data.mensaje, "success");
+    } else {
+        showMessage(data.mensaje, "error");
+    }
+    })
+    .catch(error => {
+        console.error("Error en fetch:", error);
+        showMessage("No se pudo guardar la tarea", "error");
     });
+});
+
+
 });

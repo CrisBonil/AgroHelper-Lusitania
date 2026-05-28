@@ -103,7 +103,12 @@ ID: ${emp.id_empleado} - ${nombreResaltado}
 <p><strong>Correo:</strong> ${empleado.EMail}</p>
 <p><strong>Hijos:</strong> ${empleado.NumeroDeHijos}</p>
 <p><strong>Ciudad:</strong> ${empleado.ciudadDeOrigen}</p>
-<p><strong>Salario:</strong> ${empleado.salario}</p>
+<p><strong>Salario:</strong> ${
+    Number(empleado.salario).toLocaleString("es-CO", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    })
+}</p>
 <p><strong>Rol:</strong> ${empleado.nombre_rol}</p>
 `;
 
@@ -225,14 +230,6 @@ btnReactivarEmpleado.addEventListener("click", () => {
     });
 
 });
-
-
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
 
     
 });

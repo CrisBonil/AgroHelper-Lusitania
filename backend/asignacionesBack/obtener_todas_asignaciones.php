@@ -4,7 +4,9 @@ requireAdmin();
 
 require_once "../../config/conexion.php";
 
-$pagina = $_GET['pagina'] ?? 1;
+$pagina = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+$pagina = max(1, $pagina);
+
 $limite = 25;
 $offset = ($pagina - 1) * $limite;
 

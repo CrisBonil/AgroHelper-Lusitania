@@ -12,6 +12,8 @@ requireAdmin();
     <title>Agregar Tareas AgroHelper</title>
 </head>
 <body class="modo-oscuro">
+
+
   <div class="app-contenedor">
 
     <!-- BARRA SUPERIOR / HEADER -->
@@ -28,7 +30,9 @@ requireAdmin();
       </nav>
 
       <div class="user-info">
-  <span>Admin</span>
+        <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
   <button id="btnToggleModo" class="pestañas-small">
     Modo claro
   </button>
@@ -68,7 +72,7 @@ if(isset($_GET["mensaje"])){
 
         <div class="fila-formulario">
         <label>Tipo de tarea:</label>
-        <select id="tipoTarea" name="tipoTarea" class="grupo campoPersona" required>
+        <select id="tipoTarea" name="tipoTarea" class="grupo campoPersona">
             <option value="" disabled selected>Seleccione</option>
             <option value="1">Mantenimiento</option>
             <option value="2">Sanitario</option>
@@ -83,12 +87,12 @@ if(isset($_GET["mensaje"])){
 
         <div class="fila-formulario">
             <label>Nombre:</label>
-            <input id="nombre" name="nombre" class="grupo campoPersona" rows="3" required></input>
+            <input id="nombre" name="nombre" class="grupo campoPersona" rows="3"></input>
         </div> 
 
         <div class="fila-formulario">
             <label>Descripcion:</label>
-            <textarea id="descripcion" name="descripcion" class="grupo campoPersona" rows="3" required></textarea>
+            <textarea id="descripcion" name="descripcion" class="grupo campoPersona" rows="3"></textarea>
         </div> 
 
         <div class="fila-formulario">
@@ -98,7 +102,7 @@ if(isset($_GET["mensaje"])){
 
         <div class="fila-formulario" >
           <label>Prioridad:</label>
-          <select id="prioridad" name="prioridad" class="grupo campoPersona" required>
+          <select id="prioridad" name="prioridad" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
           <option value="Baja">Baja</option>
           <option value="Media">Media</option> 
@@ -134,6 +138,7 @@ if(isset($_GET["mensaje"])){
     <div id="mensajesGlobales"></div>
     <script src="../js/tareasJS/crear_tarea.js"></script> 
     <script src="../Informes/modo-tema.js"></script>
+    <script src="../js/notifications.js"></script>
     
 </body>
 </html>

@@ -1,50 +1,89 @@
 <?php
 require_once "../../config/conexion.php";
+require_once __DIR__ . "/historial.php";
+
+header("Content-Type: application/json");
 
 $idAsignacion = $_POST["id_asignacion"] ?? null;
-$descripcion = $_POST["descripcion"] ?? null;
-$estado = $_POST["estado"] ?? null;
+$descripcion  = $_POST["descripcion"] ?? null;
+$estado       = $_POST["estado"] ?? null;
 
-if(!$idAsignacion || !$descripcion){
-    echo "Datos incompletos";
+if (!$idAsignacion || !$descripcion) {
+    echo json_encode([
+        "success" => false,
+        "mensaje" => "Datos incompletos"
+    ]);
     exit;
 }
 
 $nombreArchivo = null;
 
-if(isset($_FILES["archivo"]) && $_FILES["archivo"]["error"] == 0){
+// archivo
+if (isset($_FILES["archivo"]) && $_FILES["archivo"]["error"] == 0) {
 
-    $extension = pathinfo($_FILES["archivo"]["name"], PATHINFO_EXTENSION);
-    $nombreArchivo = time() . "." . $extension;
+    $extension = strtolower(pathinfo($_FILES["archivo"]["name"], PATHINFO_EXTENSION));
+    $nombreArchivo = uniqid("img_", true) . "." . $extension;
 
-    $rutaDestino = "../../uploads/evidencias/" . $nombreArchivo;
-
-    if(!move_uploaded_file($_FILES["archivo"]["tmp_name"], $rutaDestino)){
-        echo "Error al subir archivo";
-        exit;
-    }
+    move_uploaded_file(
+        $_FILES["archivo"]["tmp_name"],
+        "../../uploads/evidencias/" . $nombreArchivo
+    );
 }
 
-// INSERTAR
-$sql = "INSERT INTO evidencias_asignacion 
+// INSERT evidencia
+$sql = "
+INSERT INTO evidencias_asignacion
 (id_Asignacion1, Ruta_Archivo, Fecha_Subida, Descripcion)
-VALUES (?, ?, NOW(), ?)";
+VALUES (?, ?, NOW(), ?)
+";
 
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("iss", $idAsignacion, $nombreArchivo, $descripcion);
 
-if($stmt->execute()){
+if ($stmt->execute()) {
 
-    // 🔄 actualizar estado (esto era lo que te faltaba)
-    if($estado){
-        $sql2 = "UPDATE asignaciones SET Estado_Asignacion = ? WHERE id_asignacion = ?";
+    $idUsuario = 1;
+
+    registrarHistorial(
+        $conexion,
+        $idAsignacion,
+        "ENVIO_EVIDENCIA",
+        "El operario envió evidencia",
+        $idUsuario
+    );
+
+    // notificación admin
+    $sqlNoti = "
+        INSERT INTO notificaciones_admin_evidencia (id_asignacion)
+        VALUES (?)
+    ";
+
+    $stmtNoti = $conexion->prepare($sqlNoti);
+    $stmtNoti->bind_param("i", $idAsignacion);
+    $stmtNoti->execute();
+
+    // estado
+    if ($estado) {
+        $sql2 = "
+            UPDATE asignaciones
+            SET Estado_Asignacion = ?
+            WHERE id_Asignacion = ?
+        ";
+
         $stmt2 = $conexion->prepare($sql2);
         $stmt2->bind_param("si", $estado, $idAsignacion);
         $stmt2->execute();
     }
 
-    echo "Reporte guardado correctamente";
+    echo json_encode([
+        "success" => true,
+        "mensaje" => "Reporte guardado"
+    ]);
 
-}else{
-    echo "Error al guardar en BD";
+} else {
+
+    echo json_encode([
+        "success" => false,
+        "mensaje" => "Error en BD"
+    ]);
 }

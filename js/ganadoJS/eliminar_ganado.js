@@ -149,7 +149,7 @@ ID: ${anim.id_animal} - ${nombreResaltado}
     btnEliminarAnimal.addEventListener("click", () => {
         console.log("CLICK detectado");
         if (!idSeleccionado) {
-            alert("Selecciona un animal primero");
+            showMessage("Selecciona un animal primero",  "warning");
             return;
             
         }
@@ -175,21 +175,22 @@ for (let pair of formData.entries()) {
             .then(data => {
                 console.log("respuesta cruda:",data);
                  if (data.success) { 
-                    alert(data.mensaje);
+                    showMessage(data.mensaje, "success");
                      buscarAnimal(); 
                     } else { 
-                        alert("Error: " + data.mensaje); 
+                        showMessage(data.mensaje,  "error"); 
                     }
                 })
             .catch(error => {
                 console.error("Error en fetch:", error);
+                showMessage("No se pudo eliminar el Animal", "error");
             });
 
     });
 btnReactivarAnimal.addEventListener("click", () => { 
 
     if (!idSeleccionado) {
-        alert("Selecciona un animal primero");
+        showMessage("Selecciona un animal primero", "warning");
         return;
     }
 
@@ -211,10 +212,11 @@ btnReactivarAnimal.addEventListener("click", () => {
     .then(data => {
         console.log(data);
         if (data.success) {
-            alert(data.mensaje);
+            showMessage(data.mensaje, "success");
             buscarAnimal();
         } else {
             alert("Error: " + data.mensaje);
+            showMessage("No se pudo Reactivar el Animal", "error");
         }
     })
     .catch(error => {
@@ -224,10 +226,4 @@ btnReactivarAnimal.addEventListener("click", () => {
 });
 
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
 });

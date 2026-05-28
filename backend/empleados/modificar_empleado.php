@@ -1,6 +1,7 @@
 <?php
 
 require_once "../../config/conexion.php";
+require_once "../../config/validar_archivo.php";
 
 $method = $_SERVER["REQUEST_METHOD"];
 
@@ -77,18 +78,34 @@ $hijos = $_POST["NumeroDeHijos"];
 
 $fotoNombre = null;
 
-if(isset($_FILES["foto"])){
+if (isset($_FILES["foto"]) && $_FILES["foto"]["error"] == 0) {
 
-$carpetaDestino = "../../uploads/empleados/";
+    list($ok, $error) = validarImagen($_FILES["foto"]);
 
-$fotoNombre = time()."_".$_FILES["foto"]["name"];
+    if (!$ok) {
+        echo json_encode([
+            "success" => false,
+            "mensaje" => $error
+        ]);
+        exit();
+    }
 
-$rutaFinal = $carpetaDestino.$fotoNombre;
+    $carpetaDestino = "../../uploads/empleados/";
 
-move_uploaded_file($_FILES["foto"]["tmp_name"], $rutaFinal);
+    $extension = strtolower(pathinfo($_FILES["foto"]["name"], PATHINFO_EXTENSION));
 
+    $fotoNombre = uniqid("emp_", true) . "." . $extension;
+
+    $rutaFinal = $carpetaDestino . $fotoNombre;
+
+    if (!move_uploaded_file($_FILES["foto"]["tmp_name"], $rutaFinal)) {
+        echo json_encode([
+            "success" => false,
+            "mensaje" => "Error al subir la imagen"
+        ]);
+        exit();
+    }
 }
-
 if($fotoNombre){
 
 $sql = "UPDATE empleados SET 

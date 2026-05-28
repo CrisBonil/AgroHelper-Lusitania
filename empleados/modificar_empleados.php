@@ -29,7 +29,9 @@ requireAdmin();
       </nav>
 
       <div class="user-info">
-  <span>Admin</span>
+        <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
   <button id="btnToggleModo" class="pestañas-small">
     Modo claro
   </button>
@@ -174,6 +176,7 @@ requireAdmin();
     <div id="mensajesGlobales"></div>
     <script src="modificar_empleados.js"></script>
     <script src="../Informes/modo-tema.js"></script>
+    <script src="../js/notifications.js"></script>
     
 </body>
 </html>

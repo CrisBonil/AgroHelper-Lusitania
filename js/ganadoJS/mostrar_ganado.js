@@ -125,10 +125,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-        document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
 });

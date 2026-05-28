@@ -113,7 +113,11 @@ document.getElementById("Nidentificacion").value = empleado.NumeroDeIdentidad;
 document.getElementById("fechaNacimiento").value = empleado.fechaDeNacimiento;
 document.getElementById("correo").value = empleado.EMail;
 document.getElementById("ciudadOrigen").value = empleado.ciudadDeOrigen;
-document.getElementById("salario").value = empleado.salario;
+document.getElementById("salario").value =
+Number(empleado.salario).toLocaleString("es-CO", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+});
 document.getElementById("hijos").value = empleado.NumeroDeHijos;
 
 const foto = empleado.foto ? empleado.foto : "default-user.png";
@@ -160,7 +164,24 @@ buscarEmpleado();
 }
 
 });
+function marcarError(input, mensaje) {
+    input.classList.add("inputError");
 
+    // guardar placeholder original
+    if (!input.dataset.placeholderOriginal) {
+        input.dataset.placeholderOriginal = input.placeholder;
+    }
+
+    input.value = "";
+    input.placeholder = mensaje;
+}
+function limpiarError(input) {
+    input.classList.remove("inputError");
+
+    if (input.dataset.placeholderOriginal !== undefined) {
+        input.placeholder = input.dataset.placeholderOriginal;
+    }
+}
 
 // =============================
 // BOTON MODIFICAR
@@ -181,7 +202,9 @@ function validarFormulario(){
 const nombres = document.getElementById("nombres").value.trim();
 const apellidos = document.getElementById("apellidos").value.trim();
 const cedula = document.getElementById("Nidentificacion").value.trim();
-const salario = document.getElementById("salario").value.trim();
+const salarioInput = document.getElementById("salario");
+const salario = salarioInput.value.trim();
+const salarioLimpio = salario.replace(/[.,]/g, "");
 const hijos = document.getElementById("hijos").value.trim();
 const correo = document.getElementById("correo").value.trim();
 
@@ -191,38 +214,45 @@ const soloLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
 // ✅ SOLO NUMEROS
 const soloNumeros = /^[0-9]+$/;
 
+// SALARIO (números + punto + coma)
+const salarioRegex = /^[0-9.,]+$/;
+
 // ✅ EMAIL BASICO
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
 // VALIDACIONES
 if(!soloLetras.test(nombres)){
-alert("El nombre solo debe contener letras");
+showMessage("El nombre solo debe contener letras", "warning");
 return false;
 }
 
 if(!soloLetras.test(apellidos)){
-alert("Los apellidos solo deben contener letras");
+showMessage("Los apellidos solo deben contener letras", "warning");
 return false;
 }
 
 if(!soloNumeros.test(cedula)){
-alert("La identificación solo debe contener números");
+showMessage("La identificación solo debe contener números", "warning");
 return false;
 }
 
-if(!soloNumeros.test(salario)){
-alert("El salario solo debe contener números");
-return false;
+if (!salarioRegex.test(salario) || !/^\d+$/.test(salarioLimpio)) {
+    marcarError(salarioInput, "Solo números");
+    showMessage(
+        "El salario solo debe contener números y separadores (punto o coma)",
+        "warning"
+    );
+    return false;
 }
 
 if(!soloNumeros.test(hijos)){
-alert("El número de hijos solo debe contener números");
+showMessage("El número de hijos solo debe contener números", "warning");
 return false;
 }
 
 if(!emailRegex.test(correo)){
-alert("Correo electrónico no válido");
+showMessage("Correo electrónico no válido", "warning");
 return false;
 }
 
@@ -232,71 +262,105 @@ return true;
 // =============================
 // BOTON GUARDAR
 // =============================
-btnGuardar.addEventListener("click", () => {
+btnGuardar.addEventListener("click", (e) => {
 
-if(!empleadoSeleccionado){
-alert("No hay empleado seleccionado");
-return;
-}
+    e.preventDefault();
 
-// ✅ VALIDAR FORMULARIO
-if(!validarFormulario()){
-return;
-}
+    if (!empleadoSeleccionado) {
+       showMessage("No hay empleado seleccionado", "warning");
+        return;
+    }
 
-// ✅ CONFIRMACION
-const confirmar = confirm("¿Estás seguro de que deseas modificar este empleado?");
-if(!confirmar){
-return;
-}
+    // =============================
+    // VALIDACION VISUAL
+    // =============================
+    const campos = document.querySelectorAll(".campoPersona");
+    let valido = true;
 
-const formData = new FormData();
+    campos.forEach(campo => {
 
-formData.append("id_empleado", empleadoSeleccionado);
-formData.append("nombres", document.getElementById("nombres").value);
-formData.append("apellidos", document.getElementById("apellidos").value);
-formData.append("tipo_rol", document.getElementById("tipo_rol").value);
-formData.append("tipo_documento", document.getElementById("number").value);
-formData.append("NumeroDeIdentidad", document.getElementById("Nidentificacion").value);
-formData.append("fechaDeNacimiento", document.getElementById("fechaNacimiento").value);
-formData.append("EMail", document.getElementById("correo").value);
-formData.append("ciudadDeOrigen", document.getElementById("ciudadOrigen").value);
-formData.append("salario", document.getElementById("salario").value);
+        if (campo.type === "file") return;
+
+        limpiarError(campo);
+
+        if (!campo.value.trim()) {
+            marcarError(campo, "Este campo es obligatorio");
+            valido = false;
+        }
+    });
+
+    if (!valido) {
+        showMessage("Completa los campos obligatorios", "warning");
+        return; // DETIENE TODO
+    }
+
+    // =============================
+    // VALIDACION FORMATO
+    // =============================
+    if (!validarFormulario()) {
+        return;
+    }
+
+    // =============================
+    // CONFIRMACION
+    // =============================
+    const confirmar = confirm("¿Estás seguro de que deseas modificar este empleado?");
+    if (!confirmar) {
+        return;
+    }
+
+    // =============================
+    // FORM DATA
+    // =============================
+    const formData = new FormData();
+
+    formData.append("id_empleado", empleadoSeleccionado);
+    formData.append("nombres", document.getElementById("nombres").value);
+    formData.append("apellidos", document.getElementById("apellidos").value);
+    formData.append("tipo_rol", document.getElementById("tipo_rol").value);
+    formData.append("tipo_documento", document.getElementById("number").value);
+    formData.append("NumeroDeIdentidad", document.getElementById("Nidentificacion").value);
+    formData.append("fechaDeNacimiento", document.getElementById("fechaNacimiento").value);
+    formData.append("EMail", document.getElementById("correo").value);
+    formData.append("ciudadDeOrigen", document.getElementById("ciudadOrigen").value);
+
+// limpiar formato del salario
+const salarioFinal = document
+    .getElementById("salario")
+    .value
+    .replace(/[.,]/g, "");
+
+formData.append("salario", salarioFinal);
+
 formData.append("NumeroDeHijos", document.getElementById("hijos").value);
 
-const foto = document.getElementById("fotoPersona").files[0];
+    const foto = document.getElementById("fotoPersona").files[0];
 
-if(foto){
-formData.append("foto", foto);
-}
+    if (foto) {
+        formData.append("foto", foto);
+    }
 
-fetch("../backend/empleados/modificar_empleado.php", {
-method: "POST",
-body: formData
-})
-.then(res => res.json())
-.then(data => {
+    fetch("../backend/empleados/modificar_empleado.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
 
-console.log(data);
+        if (data.success) {
+            showMessage(data.mensaje, "success");
+        } else {
+            showMessage(data.mensaje, "error");
+        }
 
-if(data.success){
-alert(data.mensaje);
-}else{
-alert("Error: " + data.mensaje);
-}
-
-})
-.catch(error => {
-console.error("Error en fetch:", error);
-});
-
-});
-
-
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
+    })
+    .catch(error => {
+        console.error("Error en fetch:", error);
+        showMessage("Error al modificar empleado", "error");
     });
+
+});
+
+
+
 });

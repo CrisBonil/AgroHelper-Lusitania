@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   const btn = document.getElementById("btnToggleModo");
-  const salir = document.getElementById("btnLogout");
+
+
 
   if (!btn) return;
 
@@ -12,11 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.textContent = "Modo oscuro";
   }
 
-  // cerrar sesion
-  salir.addEventListener("click", () => {
-    window.location.href = '../index.php';
-  })
-  
 
 
   btn.addEventListener("click", () => {

@@ -28,7 +28,9 @@ requireOperario();
       </nav>
 
       <div class="user-info">
-        <span>Operario</span>
+              <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
         <button id="btnToggleModo" class="pestañas-small">
           Modo claro
         </button>
@@ -52,6 +54,8 @@ requireOperario();
         <button id="btnToggleHistorial" class="pestañas-small">Ver historial completo</button>
       </div>
     </div>
+
+   <div id="alertasEvidencia" class="alertas-flotantes"></div>
 
     <!-- RESUMEN RÁPIDO DE ESTADO -->
     <section class="caja-panel" style="margin-top: 12px;">
@@ -98,7 +102,6 @@ requireOperario();
               <option value="">Todas</option>
               <option value="Pendiente">Pendiente</option>
               <option value="En Progreso">En progreso</option>
-              <option value="Completada">Completada</option>
               <option value="Completada">Completada</option>
               <option value="Cancelada">Cancelada</option>
           </select>
@@ -217,9 +220,19 @@ requireOperario();
   </div>
 </div>
 
+
+
   <div id="mensajesGlobales"></div>
+
+  <audio id="sonidoNotificacion" preload="auto">
+    <source src="/ProyectoAgroHelperLusitania/assets/sonidos/notificacion.mp3" type="audio/mpeg">
+</audio>
   <script src="../Informes/modo-tema.js"></script>
+  <script src="../js/notifications.js"></script>
   <script src="../js/monitoreoDeTareas/monitoreoDeTareas.js"></script>
+  <script src="../js/monitoreoDeTareas/solicitudesEvidenciaOperario.js"></script>
   <!-- Luego: gestion-tareas.js para manejar lógica de esta vista -->
+
+  <script src="../js/auth.js"></script>
 </body>
 </html>

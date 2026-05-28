@@ -28,7 +28,9 @@ requireAdmin();
       </nav>
 
       <div class="user-info">
-        <span>Operario</span>
+              <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
         <button id="btnToggleModo" class="pestañas-small">
           Modo claro
         </button>
@@ -52,6 +54,12 @@ requireAdmin();
 
       </div>
     </div>
+
+   <div class="top-dashboard">
+
+    <div id="contenedorNotificacionesAdmin"></div>
+
+</div>
 
     <!-- RESUMEN RÁPIDO DE ESTADO -->
     <section class="caja-panel" style="margin-top: 12px;">
@@ -306,6 +314,7 @@ requireAdmin();
 <div class="form-asignacion">
 
   <label>👷 Empleado:</label>
+  <input type="text" id="buscarEmpleado" placeholder="Buscar empleado..." />
   <select id="selectEmpleado"></select>
 
   <br><br>
@@ -321,8 +330,18 @@ requireAdmin();
 </div> 
 
   <div id="mensajesGlobales"></div>
+
+  <audio id="audioNotificacionAdmin" preload="auto">
+    <source src="/ProyectoAgroHelperLusitania/assets/sonidos/notificacion.mp3" type="audio/mpeg">
+</audio>
+
   <script src="../Informes/modo-tema.js"></script>
+  <script src="../js/notifications.js"></script>
   <script src="../js/monitoreoDeTareas/indexAdmin.refactor.js"></script>
+  <script src="../js/monitoreoDeTareas/notificacionesAdminEvidencia.js"></script>
+  <script src="../js/monitoreoDeTareas/solicitarEvidenciasAdmin.js"></script>
+  
+  <script src="../js/auth.js"></script>
   <!-- Luego: gestion-tareas.js para manejar lógica de esta vista -->
 </body>
 </html>

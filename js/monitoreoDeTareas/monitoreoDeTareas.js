@@ -15,9 +15,20 @@ function estadoFecha(fechaLimite) {
   return "🟢 Próxima a Vencer";
 }
 
+function normalizarEstado(tarea) {
+    let estado = tarea.Estado_Asignacion || tarea.Estado;
+
+    if (estado === "Asignada") {
+        return "Pendiente";
+    }
+
+    return estado;
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     cargarTareas();
+    
+
 
 function formatearFecha(fechaSQL) {
   if (!fechaSQL) return "";
@@ -89,7 +100,12 @@ let filtroEstado = "";
 let filtroFecha = "";
 
 function cargarTareas() {
-    fetch("http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/obtener_tareas_operario.php")
+
+    const url = mostrarHistorial
+        ? "http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/obtener_tareas_operario.php?historial=1"
+        : "http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/obtener_tareas_operario.php";
+
+    fetch(url)
         .then(response => response.json())
         .then(data => {
 
@@ -97,40 +113,35 @@ function cargarTareas() {
 
             let tareasFiltradas = data;
 
-            const hoy = obtenerFechaHoy();
-            console.log("DATA REAL:", data);
-console.log("ES ARRAY?", Array.isArray(data));
-            
-            
-
-            // 🔥 SOLO ACTIVAS
+            // 🔥 SOLO ACTIVAS (vista normal)
             if (!mostrarHistorial && filtroFecha === "") {
                 tareasFiltradas = tareasFiltradas.filter(t => {
-                    const estado = t.Estado_Asignacion || t.Estado;
-                    return estado === "Pendiente" || 
-                        estado === "En Progreso" || 
-                        estado === "Completada";
+                    const estado = normalizarEstado(t);
+
+                    return estado === "Pendiente" ||
+                           estado === "En Progreso";
                 });
             }
 
             // 🔥 FECHA
             if (filtroFecha !== "") {
-                tareasFiltradas = tareasFiltradas.filter(t => t.Fecha_Limite === filtroFecha);
+                tareasFiltradas = tareasFiltradas.filter(
+                    t => t.Fecha_Limite === filtroFecha
+                );
             }
 
             // 🔥 ESTADO
-                if (filtroEstado !== "") {
-                    tareasFiltradas = tareasFiltradas.filter(t => {
-                        const estado = t.Estado_Asignacion || t.Estado;
-                        return estado === filtroEstado;
-                    });
-                }
+            if (filtroEstado !== "") {
+                tareasFiltradas = tareasFiltradas.filter(t => {
+                    const estado = normalizarEstado(t);
+                    return estado === filtroEstado;
+                });
+            }
 
             console.log("Después de filtrar:", tareasFiltradas);
 
             renderizarTareas(tareasFiltradas);
             actualizarContadores(tareasFiltradas);
-
         })
         .catch(error => {
             console.error("Error:", error);
@@ -187,9 +198,12 @@ function renderizarTareas(tareas) {
 
             <td>
                 ${tarea.imagen 
-                    ? `<img src="/ProyectoAgroHelperLusitania/uploads/peticionTareas/${tarea.imagen}" 
-                           width="60" 
-                           onclick="verImagenGrande('${tarea.imagen}')">` 
+                    ? `<img 
+                        src="/ProyectoAgroHelperLusitania/uploads/peticionTareas/${tarea.imagen}"
+                        width="60"
+                        onclick="verImagenGrande('${tarea.imagen}')"
+                        onerror="this.src='/ProyectoAgroHelperLusitania/uploads/peticionTareas/tareaSinImagenes.png'"
+                    >`
                     : 'Sin imagen'}
             </td>
 
@@ -212,23 +226,31 @@ function renderizarTareas(tareas) {
     return;
 }
 }
-
 function obtenerBotonEstado(tarea) {
+    const estadoReal = normalizarEstado(tarea);
 
-    const estadoReal = tarea.Estado_Asignacion || tarea.Estado; // ✅ AÑADIR ESTO
-
-
-    if (estadoReal  === "Pendiente") {
-        return `<button onclick="cambiarEstado(${tarea.id_Tarea}, 'En Progreso')" class="pestañas-small">Iniciar</button>`;
+    // tarea recién asignada
+    if (estadoReal === "Pendiente") {
+        return `<button onclick="cambiarEstado(${tarea.id_Asignacion}, 'En Progreso')" class="pestañas-small">Iniciar</button>`;
     }
 
-    if (estadoReal  === "En Progreso") {
-        return `<button onclick="cambiarEstado(${tarea.id_Tarea}, 'Completada')" class="pestañas-small">Completar</button>`;
+    // tarea iniciada
+    if (estadoReal === "En Progreso") {
+        return `<button onclick="cambiarEstado(${tarea.id_Asignacion}, 'Completada')" class="pestañas-small">Completar</button>`;
     }
 
-    return `<span>✔</span>`;
+    // completada
+    if (estadoReal === "Completada") {
+        return `<span>✔</span>`;
+    }
+
+    // cancelada
+    if (estadoReal === "Cancelada") {
+        return `<span>✖</span>`;
+    }
+
+    return ``;
 }
-
 function actualizarContadores(tareas) {
 
     let pendientes = 0;
@@ -238,7 +260,7 @@ function actualizarContadores(tareas) {
 
     tareas.forEach(tarea => {
 
-        const estado = tarea.Estado;
+       const estado = normalizarEstado(tarea);
 
         if (estado === "Pendiente") pendientes++;
         if (estado === "En Progreso") enProgreso++;
@@ -307,39 +329,42 @@ function cerrarModal() {
     document.getElementById("modalImagen").style.display = "none";
 }
 
-function cambiarEstado(idTarea, nuevoEstado) {
+function cambiarEstado(idAsignacion, nuevoEstado) {
 
-    // 🔴 CONFIRMACIÓN AQUÍ
     if (!confirm(`¿Seguro que deseas cambiar el estado a "${nuevoEstado}"?`)) {
-        return; // ⛔ cancela todo
+        return;
     }
 
-    // 🟢 Si confirma, sigue
     fetch("http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/actualizar_estado_tarea.php", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            id_Tarea: idTarea,
+            id_asignacion: idAsignacion,
             estado: nuevoEstado
         })
     })
-    .then(res => res.text())
+    .then(res => res.json())
     .then(data => {
-  console.log(data);
+        console.log(data);
 
-  alert("✅ Estado actualizado correctamente");
+        if (!data.success) {
+            alert("❌ " + data.mensaje);
+            return;
+        }
 
-  cargarTareas();
-})
-.catch(error => {
-  console.error(error);
-  alert("❌ Error al actualizar estado");
-});
+        showMessage("✅ Estado actualizado correctamente", "success");
+        cargarTareas();
+    })
+    .catch(error => {
+        console.error(error);
+        showMessage("❌ Error al actualizar estado","error");
+    });
 }
 
 function seleccionarTarea(idAsignacion, estado, fila) {
+       console.log("ASIGNACION CLICKED:", idAsignacion);
 
     // 🔥 quitar selección anterior
     document.querySelectorAll(".fila-tarea").forEach(f => {
@@ -357,54 +382,133 @@ function seleccionarTarea(idAsignacion, estado, fila) {
     cargarMensajeAdmin(idAsignacion);
 }
 
-document.getElementById("btnEnviarReporteTarea").addEventListener("click", function () {
+document.getElementById("btnEnviarReporteTarea")
+.addEventListener("click", function () {
 
-    const idAsignacion = document.getElementById("tareaReporteId").value;
-    const estado = document.getElementById("estadoReporteTarea").value;
-    const descripcion = document.getElementById("descripcionReporteTarea").value;
-    const archivo = document.getElementById("archivoEvidenciaTarea").files[0];
+    const idAsignacion =
+        document.getElementById("tareaReporteId").value;
+
+    const estado =
+        document.getElementById("estadoReporteTarea").value;
+
+    const descripcion =
+        document.getElementById("descripcionReporteTarea").value;
+
+    const archivo =
+        document.getElementById("archivoEvidenciaTarea").files[0];
+
+    // =========================================
+    // VALIDACIONES
+    // =========================================
 
     if (!idAsignacion) {
-        alert("Debes seleccionar una tarea primero");
+
+        showMessage(
+            "Debes seleccionar una tarea primero",
+            "warning"
+        );
+
         return;
     }
 
-    if (!descripcion) {
-        alert("Debes escribir una descripción");
+    if (
+        estado === "Completada" ||
+        estado === "Cancelada"
+    ) {
+
+        showMessage(
+            "Esta tarea ya fue cerrada",
+            "warning"
+        );
+
         return;
     }
+
+    if (!descripcion.trim()) {
+
+        showMessage(
+            "Debes escribir una descripción",
+            "warning"
+        );
+
+        return;
+    }
+
+    // 🔥 NUEVA VALIDACIÓN
+    if (!archivo) {
+
+        showMessage(
+            "Debes incluir una foto de evidencia",
+            "warning"
+        );
+
+        return;
+    }
+
+    // =========================================
+    // FORM DATA
+    // =========================================
 
     const formData = new FormData();
+
     formData.append("id_asignacion", idAsignacion);
     formData.append("estado", estado);
     formData.append("descripcion", descripcion);
+    formData.append("archivo", archivo);
 
-    if (archivo) {
-        formData.append("archivo", archivo);
-    }
-    if (estado === "Completada") {
-    const confirmar = confirm("Vas a marcar esta tarea como COMPLETADA. ¿Estás seguro?");
-    if (!confirmar) return;
-} 
+    // =========================================
+    // FETCH
+    // =========================================
 
-    fetch("http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/guardar_reporte.php", {
-        method: "POST",
-        body: formData
-    })
-    .then(res => res.text())
+    fetch(
+        "http://localhost/ProyectoAgroHelperLusitania/backend/asignacionesBack/guardar_reporte.php",
+        {
+            method: "POST",
+            body: formData
+        }
+    )
+    .then(res => res.json())
+
     .then(data => {
+
         console.log(data);
-        alert(data); // mejor esto que asumir success
 
-        // limpiar
-        document.getElementById("descripcionReporteTarea").value = "";
-        document.getElementById("archivoEvidenciaTarea").value = "";
-        cargarEvidencias();
+        if (data.success) {
+
+            showMessage(
+                "📎 Evidencia enviada correctamente",
+                "success"
+            );
+
+            document.getElementById(
+                "descripcionReporteTarea"
+            ).value = "";
+
+            document.getElementById(
+                "archivoEvidenciaTarea"
+            ).value = "";
+
+            cargarEvidencias();
+
+        } else {
+
+            showMessage(
+                data.mensaje || "No se pudo enviar",
+                "error"
+            );
+        }
     })
-    .catch(err => console.error(err));
 
+    .catch(err => {
+
+        console.error(err);
+
+        showMessage(
+            "Error del servidor",
+            "error"
+        );
+    });
 });
-
 
 function cargarEvidencias() {
 
@@ -510,9 +614,9 @@ function cargarMensajeAdmin(idAsignacion) {
 
         const contMensaje = document.getElementById("mensajeAdminOperario");
 
-        const mensajeAdmin = historial
-            .filter(h => h.motivo)
-            .sort((a, b) => new Date(b.fecha) - new Date(a.fecha))[0];
+        const mensajeAdmin = historial.find(h => 
+            h.accion === "Asignada" && h.motivo
+        );
 
         if (mensajeAdmin) {
             contMensaje.style.display = "block";
@@ -525,9 +629,9 @@ function cargarMensajeAdmin(idAsignacion) {
             contMensaje.style.display = "none";
         }
 
-    })
-    .catch(err => console.error("ERROR FETCH:", err));
-}
+            })
+            .catch(err => console.error("ERROR FETCH:", err));
+        }
 
 function mostrarMensaje(texto, tipo = "ok") {
   const div = document.createElement("div");

@@ -9,6 +9,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const tabEliminar = document.getElementById("tabEliminar");
     const mensaje = document.getElementById("mensajeSistema");
         // Agregar evento click a cada botón
+
+
+         const form = document.querySelector("form");
+
+        if (form) {
+    form.addEventListener("submit", (e) => {
+
+        let valido = true;
+
+        const campos = document.querySelectorAll(".campoPersona");
+
+        campos.forEach(campo => {
+
+            limpiarError(campo);
+
+            // 🔴 EXCLUIR FILE INPUT DE VALIDACIÓN OBLIGATORIA
+            if (campo.type === "file") return;
+
+            // 🔴 EXCLUIR SELECT SIN VALOR
+            if (!campo.value || !campo.value.trim()) {
+                marcarError(campo, "Este campo es obligatorio");
+                valido = false;
+
+            }
+        });
+
+        if (!valido) {
+            e.preventDefault();
+            showMessage("Completa los campos obligatorios", "warning"); 
+        }
+    });
+} 
        
     if (tabAgregar) { 
         tabAgregar.addEventListener("click", () => {
@@ -38,16 +70,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     if(mensaje){
-        setTimeout(()=>{
-            mensaje.style.display = "none";
-        }, 3000);
+    showMessage(mensaje.textContent, "success");
+    mensaje.remove();
     }
 
 
-        document.getElementById("btnLogout").addEventListener("click", async () => {
 
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
+    });
 
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
-    });
+            function marcarError(input, mensaje) {
+            input.classList.add("inputError");
+
+            // guardar placeholder original
+            if (!input.dataset.placeholderOriginal) {
+                input.dataset.placeholderOriginal = input.placeholder;
+            }
+
+            input.value = "";
+            input.placeholder = mensaje;
+        }
+        function limpiarError(input) {
+            input.classList.remove("inputError");
+
+            if (input.dataset.placeholderOriginal !== undefined) {
+                input.placeholder = input.dataset.placeholderOriginal;
+            }
+        }

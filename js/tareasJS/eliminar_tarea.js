@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnBuscar = document.getElementById("btnBuscarTarea");
     const inputBusqueda = document.getElementById("valorBusquedaMostrar");
     const btnEliminarTarea = document.getElementById("btnEliminar");
-    const btnReactivarTarea = document.getElementById("btnActivar");
+
 
     let datosActuales = [];
     let idSeleccionado = null;
@@ -17,7 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // =============================
     function buscarTarea() {
         btnEliminarTarea.style.display = "none";
-        btnReactivarTarea.style.display = "none";
         idSeleccionado = null;
 
         const criterio = document.getElementById("criterioBusquedaMostrar").value;
@@ -55,7 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tareas.length === 0) {
         datosTarea.innerHTML = "No se encontró ninguna tarea.";
         btnEliminarTarea.style.display = "none";
-        btnReactivarTarea.style.display = "none";
         idSeleccionado = null;
         return;
     }
@@ -92,28 +90,26 @@ document.addEventListener("DOMContentLoaded", () => {
     // =============================
     // ACTIVAR CLICK EN RESULTADOS
     // =============================
-    function activarClicks() {
+   function activarClicks() {
+    document.querySelectorAll(".resultado-nombre").forEach(nombre => {
+        nombre.addEventListener("click", () => {
 
-        document.querySelectorAll(".resultado-nombre").forEach(nombre => {
+            const id = nombre.dataset.id;
+            const tarea = datosActuales.find(e => e.id_Tarea == id);
 
-            nombre.addEventListener("click", () => {
+            idSeleccionado = tarea.id_Tarea;
 
-                const id = nombre.dataset.id;
+            const imagenDefault = "../uploads/peticionTareas/tareaSinImagenes.png";
 
-                const tarea = datosActuales.find(e => e.id_Tarea == id);
+            let rutaImagen = (tarea.imagen && tarea.imagen.trim() !== "")
+                ? `../${tarea.imagen}`
+                : imagenDefault;
 
-                idSeleccionado = tarea.id_Tarea;
+            // resetear botón
+            btnEliminarTarea.style.display = "none";
+            btnEliminarTarea.textContent = "Eliminar";
 
-               const imagenDefault = "../uploads/peticionTareas/tareaSinImagenes.png";
-
-                    let rutaImagen = (tarea.imagen && tarea.imagen.trim() !== "")
-                    ? `../${tarea.imagen}`
-                    : imagenDefault;
-
-
-                    
-
-                datosTarea.innerHTML = `
+            datosTarea.innerHTML = `
                 <p><strong>Tipo de Tarea:</strong> ${tarea.nombre_tipo}</p>
                 <p><strong>Nombre:</strong> ${tarea.nombre}</p>
                 <p><strong>Descripcion:</strong> ${tarea.Descripcion}</p>
@@ -125,23 +121,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div style="margin-top:10px;">
                     <strong>Foto explicativa:</strong><br>
                     <img src="${rutaImagen}" 
-                   onerror="this.src='${imagenDefault}'"
-                    style="max-width:600px; border-radius:8px; margin-top:5px;"">
+                        onerror="this.src='${imagenDefault}'"
+                        style="max-width:600px; border-radius:8px; margin-top:5px;">
                 </div>
-                `;
+            `;
 
-             if(tarea.Estado == "Pendiente"){       
+            if (tarea.Estado == "Pendiente") {
                 btnEliminarTarea.style.display = "block";
-             }  else {
-                btnReactivarTarea.style.display ="block";
-                btnEliminarTarea.style.display = "none";
-             }    
-            });
-
+                btnEliminarTarea.textContent = "Eliminar";
+            }
         });
-
-    }
-
+    });
+}
 
     // =============================
     // BOTON BUSCAR
@@ -168,19 +159,19 @@ document.addEventListener("DOMContentLoaded", () => {
     btnEliminarTarea.addEventListener("click", () => {
         console.log("CLICK detectado");
         if (!idSeleccionado) {
-            alert("Selecciona una Tarea primero");
+            showMensaje("Selecciona una tarea primero", "error");
             return;
             
         }
         console.log("ANTES DEL CONFIRM");
-         if (!confirm("¿Seguro que deseas desactivar esta Tarea?")) {
+         if (!confirm("¿Seguro que deseas eliminar esta tarea?")) {
             return;
         }
 
         
         const formData = new FormData();
         formData.append("id_Tarea", String(idSeleccionado));
-        formData.append("accion", "desactivar");
+        formData.append("accion", "eliminar");
 
         console.log("ID que voy a enviar:", idSeleccionado);
 for (let pair of formData.entries()) {
@@ -193,60 +184,21 @@ for (let pair of formData.entries()) {
             .then(res => res.json())
             .then(data => {
                 console.log("respuesta cruda:",data);
-                 if (data.success) { 
-                    alert(data.mensaje);
-                     buscarTarea(); 
-                    } else { 
-                        alert("Error: " + data.mensaje); 
-                    }
+            if (data.success) {
+                showMessage(data.mensaje, "success");
+                buscarTarea();
+            } else {
+                showMessage(data.mensaje, "error");
+            }
                 })
             .catch(error => {
                 console.error("Error en fetch:", error);
+                showMessage("No se pudo eliminar la tarea", "error");
             });
 
     });
-btnReactivarTarea.addEventListener("click", () => { 
-
-    if (!idSeleccionado) {
-        alert("Selecciona una tarea primero");
-        return;
-    }
-
-    if (!confirm("¿Seguro que deseas REACTIVAR esta tarea?")) {
-        return;
-    }
-
-    const formData = new FormData();
-    formData.append("id_Tarea", String(idSeleccionado));
-    formData.append("accion", "reactivar");
-
-    console.log("ID que voy a enviar:", idSeleccionado);
-
-    fetch("../backend/tareasBack/eliminar_tareas.php", {
-        method: "POST",
-        body: formData
-    })
-    .then(res => res.json())
-    .then(data => {
-        console.log(data);
-        if (data.success) {
-            alert(data.mensaje);
-            buscarTarea();
-        } else {
-            alert("Error: " + data.mensaje);
-        }
-    })
-    .catch(error => {
-        console.error("Error en fetch:", error);
-    });
-
-});
 
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
 
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
 
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
 });

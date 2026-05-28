@@ -28,7 +28,9 @@ requireAdmin();
       </nav>
 
       <div class="user-info">
-  <span>Admin</span>
+        <span id="nombreUsuarioHeader">
+  <?php echo $_SESSION['nombre'] ?? 'Sin nombre'; ?> <?php echo $_SESSION['apellido'] ?? ''; ?>
+</span>
   <button id="btnToggleModo" class="pestañas-small">
     Modo claro
   </button>
@@ -70,17 +72,17 @@ requireAdmin();
 
         <div class="fila-formulario">
             <label>Nombres:</label>
-            <input type="text" id="nombres" name="nombres" class="grupo campoPersona">
+            <input type="text" id="nombres" name="nombres" class="grupo campoPersona" >
         </div>
 
         <div class="fila-formulario">
             <label>Apellidos:</label>
-            <input type="text" id="apellidos" name="apellidos" class="grupo campoPersona">
+            <input type="text" id="apellidos" name="apellidos" class="grupo campoPersona" >
         </div>
 
         <div class="fila-formulario" >
           <label>Rol del Empleado</label>
-          <select id="" name="tipo_rol" class="grupo campoPersona" required>
+          <select id="" name="tipo_rol" class="grupo campoPersona" >
           <option value="" disabled selected>Seleccione</option>
           <option value="1">Operario</option>
           <option value="2">Cerquero</option> 
@@ -92,7 +94,7 @@ requireAdmin();
           </select>
         </div>
 
-        <div class="fila-formulario" required>
+        <div class="fila-formulario">
           <label>Tipo de Documento:</label>
         <select id="number" name="tipo_documento" class="grupo campoPersona">
           <option value="" disabled selected>Seleccione</option>
@@ -105,17 +107,17 @@ requireAdmin();
 
         <div class="fila-formulario">
             <label>Número de Identificación:</label>
-            <input type="" id="Nidentificacion" name="Nidentificacion" class="grupo campoPersona">
+            <input type="" id="Nidentificacion" name="Nidentificacion" class="grupo campoPersona" >
         </div>
 
         <div class="fila-formulario">
             <label>Fecha de nacimiento:</label>
-            <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="grupo campoPersona">
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" class="grupo campoPersona" >
         </div>
 
         <div class="fila-formulario">
             <label>Correo Electrónico:</label>
-            <input type="email" id="correo" name="correo" class="grupo campoPersona">
+            <input type="email" id="correo" name="correo" class="grupo campoPersona" >
         </div>
 
         <div class="fila-formulario">
@@ -160,6 +162,7 @@ requireAdmin();
     <div id="mensajesGlobales"></div>
     <script src="agregar_empleados.js"></script> 
     <script src="../Informes/modo-tema.js"></script>
+    <script src="../js/notifications.js"></script>
     
 </body>
 </html>

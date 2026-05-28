@@ -108,8 +108,10 @@ if (
     typeof tarea.imagen === "string" &&
     tarea.imagen.trim() !== "" &&
     tarea.imagen !== "null"
-){
-    foto = "uploads/peticionTareas/" + tarea.imagen;
+) {
+    foto = tarea.imagen.startsWith("uploads/")
+        ? tarea.imagen
+        : "uploads/peticionTareas/" + tarea.imagen;
 }
 
 fotoTarea.innerHTML = `
@@ -152,10 +154,5 @@ buscarTarea();
 });
 
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
 
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
 });

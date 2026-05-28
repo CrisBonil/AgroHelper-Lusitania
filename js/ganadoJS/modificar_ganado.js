@@ -14,6 +14,49 @@ document.addEventListener("DOMContentLoaded", () => {
     let idBusquedaActual = 0;
     let timeoutBusqueda;
 
+
+    function validarGanado() {
+
+    let valido = true;
+
+    const campos = document.querySelectorAll(".campoGanado");
+
+    campos.forEach(campo => {
+
+        limpiarError(campo);
+
+        if (campo.type === "file") return;
+
+        if (!campo.value || !campo.value.trim()) {
+            marcarError(campo, "Este campo es obligatorio");
+            valido = false;
+        }
+    });
+
+    return valido;
+}
+
+
+function marcarError(input, mensaje) {
+    input.classList.add("inputError");
+
+    // guardar placeholder original
+    if (!input.dataset.placeholderOriginal) {
+        input.dataset.placeholderOriginal = input.placeholder;
+    }
+
+    input.value = "";
+    input.placeholder = mensaje;
+}
+function limpiarError(input) {
+    input.classList.remove("inputError");
+
+    if (input.dataset.placeholderOriginal !== undefined) {
+        input.placeholder = input.dataset.placeholderOriginal;
+    }
+}
+ 
+
     // =============================
     // FUNCION BUSCAR ANIMAL
     // =============================
@@ -42,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 datosAnimal.innerHTML = "";
 
                 if (!Array.isArray(datos)) {
-                    datosAnimal.innerHTML = "Error en la respuesta del servidor";
+                    showMessage("Error en la respuesta del servidor", "error");
                     return;
                 }
 
@@ -80,7 +123,7 @@ ID: ${anim.id_animal} - ${nombreResaltado}
 
             })
             .catch(error => {
-                console.error("Error en búsqueda:", error);
+                showMessage("No se pudo realizar la búsqueda", "error");
             });
 
     }
@@ -184,11 +227,43 @@ inputBusqueda.addEventListener("input", () => {
     // =============================
     // BOTON GUARDAR
     // =============================
-   btnGuardar.addEventListener("click", () => {
+ btnGuardar.addEventListener("click", () => {
 
     if (!animalSeleccionado) {
-        alert("No hay animal seleccionado");
+        showMessage("No hay animal seleccionado", "warning");
         return;
+    }
+
+    let valido = true;
+
+    const campos = [
+        "nombres",
+        "Nidentificacion",
+        "sexo",
+        "raza",
+        "peso_actual",
+        "activo",
+        "estado",
+        "fechaNacimiento",
+        "fechaIngreso",
+        "Origen"
+    ];
+
+    campos.forEach(id => {
+
+        const campo = document.getElementById(id);
+
+        limpiarError(campo);
+
+        if (!campo.value || !campo.value.trim()) {
+            marcarError(campo, "Este campo es obligatorio");
+            valido = false;
+        }
+    });
+
+    if (!valido) {
+        showMessage("Completa los campos obligatorios", "warning");
+        return; // 🚫 bloquea fetch
     }
 
     const formData = new FormData();
@@ -209,31 +284,30 @@ inputBusqueda.addEventListener("input", () => {
         method: "POST",
         body: formData
     })
-    .then(res => res.text()) // primero texto crudo
+    .then(res => res.text())
     .then(data => {
-        console.log("RAW PHP RESPONSE:", data); // ver qué está imprimiendo PHP
+
+        console.log("RAW PHP RESPONSE:", data);
+
         try {
-            const json = JSON.parse(data); // parsear JSON
+            const json = JSON.parse(data);
+
             if (json.success) {
-                alert(json.mensaje);
+                showMessage(json.mensaje, "success");
             } else {
-                alert("Error: " + json.mensaje);
+                showMessage(json.mensaje, "error");
             }
+
         } catch (e) {
             console.error("Error parseando JSON:", e);
         }
     })
     .catch(error => {
         console.error("Error en fetch:", error);
+        showMessage("No se pudo guardar la modificacion", "error");
     });
 });
 
-
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
-
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
-    });
+ 
 
 });

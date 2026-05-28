@@ -10,28 +10,26 @@ let tipoAccion = null; // "cancelar" o "reasignar"
 let idTareaActual = null;
 let modo = "reasignar"; // por defecto
 let asignacionesGlobal = []; 
+let asignacionesFiltradas = [];
 let paginaActual = 1;
 let ultimaPagina = false; // 🔥 NUEVO
 let idSeleccionado = null;
 
-function actualizarResumen(data) {
+async function cargarResumenDashboard() {
+  const res = await fetch("../backend/asignacionesBack/dashboard_resumen.php");
+  const data = await res.json();
 
-  console.log("🔥 actualizarResumen EJECUTADA");
-  console.log("📦 data recibida:", data);
+  document.getElementById("resumenPendientes").textContent = data.Pendiente || 0;
+  document.getElementById("resumenEnProgreso").textContent = data["En Progreso"] || 0;
+  document.getElementById("resumenCompletadas").textContent = data.Completada || 0;
+  document.getElementById("resumenCanceladas").textContent = data.Cancelada || 0;
+}
 
+function obtenerPagina(data, pagina, porPagina = 25) {
 
-  const pendientes = data.filter(x => normalizarEstado(x.Estado_Asignacion) === "Pendiente").length;
-  const progreso = data.filter(x => normalizarEstado(x.Estado_Asignacion) === "En Progreso").length;
-  const completadas = data.filter(x => normalizarEstado(x.Estado_Asignacion) === "Completada").length;
-  const canceladas = data.filter(x => normalizarEstado(x.Estado_Asignacion) === "Cancelada").length;
+    const inicio = (pagina - 1) * porPagina;
 
-    console.log("📊 RESULTADO FINAL:");
-  console.log({ pendientes, progreso, completadas, canceladas });
-
-  document.getElementById("resumenPendientes").textContent = pendientes;
-  document.getElementById("resumenEnProgreso").textContent = progreso;
-  document.getElementById("resumenCompletadas").textContent = completadas;
-  document.getElementById("resumenCanceladas").textContent = canceladas;
+    return data.slice(inicio, inicio + porPagina);
 }
 
 function renderTabla(data) {
@@ -135,7 +133,15 @@ function renderHistorial(data) {
   } 
   else if (ultimo.accion === "Evidencia") {
     textoUltimo = `📎 Evidencia subida por operario`;
-  }
+  }else if (ultimo.accion === "SOLICITUD_EVIDENCIA") {
+  textoUltimo = `📢 Evidencia solicitada`;
+}else if (ultimo.accion === "ACCESO_MODULO_CON_PENDIENTES") {
+  textoUltimo = `👁️ Operario entró con pendientes`;
+}
+else if (ultimo.accion === "ENVIO_EVIDENCIA") {
+  textoUltimo = `📤 Evidencia enviada por operario`;
+}
+
 
   actividad.innerHTML = `
     ${textoUltimo}
@@ -166,6 +172,12 @@ function renderHistorial(data) {
       texto = `📎 Evidencia subida: ${item.motivo || "sin descripción"}`;
     } else if (item.accion === "Inicio") {
   texto = `🚀 Inicio de tarea`;
+}else if (item.accion === "SOLICITUD_EVIDENCIA") {
+  texto = `📢 Solicitud de evidencia enviada al operario`;
+}else if (item.accion === "ACCESO_MODULO_CON_PENDIENTES") {
+  texto = `👁️ El mesaje fue visto`;
+}else if (item.accion === "ENVIO_EVIDENCIA") {
+  texto = `📤 El operario envió evidencia`;
 }
 
 contenedor.innerHTML += `
@@ -194,23 +206,36 @@ contenedor.innerHTML += `
 
 // ✅ AQUÍ (zona global)
 function normalizarEstado(estado) {
+  if (!estado) return "";
+
+  estado = estado.trim();
+
   if (estado === "Asignada") return "Pendiente";
   return estado;
 }
-
 async function cargarAsignacionesAdmin() {
   try {
-    const res = await fetch(`../backend/asignacionesBack/obtener_todas_asignaciones.php?pagina=1`);
-    const data = await res.json();
+   const res = await fetch(`../backend/asignacionesBack/obtener_todas_asignaciones_full.php`);
+    const texto = await res.text();
+
+console.log("RESPUESTA RAW:");
+console.log(texto);
+
+const data = JSON.parse(texto);
 
     console.log("📦 DATA COMPLETA:", data);
+
+    console.log("RAW ESTADOS:", data.map(x => ({
+  asignacion: x.Estado_Asignacion,
+  tarea: x.Estado_Tarea
+})));
 
     // 🔥 Ver estados individuales
     console.log("📌 ESTADOS:", data.map(x => x.Estado_Asignacion));
 
     // 🔥 Conteo exacto
     const pendientes = data.filter(x => x.Estado_Asignacion === "Pendiente").length;
-    const progreso = data.filter(x => x.Estado_Asignacion === "En Progreso").length;
+    const progreso = data.filter(x => normalizarEstado(x.Estado_Asignacion) === "En Progreso").length;
     const completadas = data.filter(x => x.Estado_Asignacion === "Completada").length;
     const canceladas = data.filter(x => x.Estado_Asignacion === "Cancelada").length;
 
@@ -224,12 +249,18 @@ async function cargarAsignacionesAdmin() {
     console.log("📌 ESTADOS RAW:", data.map(x => x.Estado_Asignacion));
 
     asignacionesGlobal = data;
+    asignacionesFiltradas = [...data];
 
 
     console.log("🚀 antes de actualizarResumen");
-    actualizarResumen(data);
+    cargarResumenDashboard();
     console.log("🚀 despues de actualizarResumen");
-    renderTabla(data);
+const paginaData = obtenerPagina(
+    asignacionesFiltradas,
+    paginaActual
+);
+
+renderTabla(paginaData);
 
   } catch (error) {
     console.error("Error cargando asignaciones:", error);
@@ -237,32 +268,29 @@ async function cargarAsignacionesAdmin() {
 }
 
 function cargarPagina(pagina) {
-  fetch(`../backend/asignacionesBack/obtener_todas_asignaciones.php?pagina=${pagina}`)
-    .then(res => res.json())
-    .then(data => {
 
-      // 🚫 Si no hay datos → última página
-      if (data.length === 0) {
-        mostrarMensaje("No hay más tareas", "error");
-        paginaActual--;
-        return;
-      }
+    const paginaData = obtenerPagina(
+        asignacionesFiltradas,
+        pagina
+    );
 
-      asignacionesGlobal = data;
+    renderTabla(paginaData);
 
-      renderTabla(data);
-      actualizarResumen(data);
+    document.getElementById("numeroPagina")
+        .textContent = `Página ${pagina}`;
 
-      // 📄 actualizar número visual
-      document.getElementById("numeroPagina").textContent = `Página ${paginaActual}`;
+    const totalPaginas =
+        Math.ceil(asignacionesFiltradas.length / 25);
 
-      // 🔥 DETECTAR SI ES ÚLTIMA PÁGINA
-      const ultimaPagina = data.length < 25;
+    ultimaPagina = pagina >= totalPaginas;
 
-      // 🔒 BLOQUEAR BOTONES
-      document.querySelector("button[onclick='siguiente()']").disabled = ultimaPagina;
-      document.querySelector("button[onclick='anterior()']").disabled = paginaActual === 1;
-    });
+    document.querySelector(
+        "button[onclick='siguiente()']"
+    ).disabled = ultimaPagina;
+
+    document.querySelector(
+        "button[onclick='anterior()']"
+    ).disabled = pagina === 1;
 }
 
 
@@ -311,7 +339,7 @@ function seleccionarTarea(tarea) {
   // ==============================
   const idAsignacion = tarea.id_Asignacion;
 
-  document.getElementById("estadoReporteTarea").value = tarea.Estado;
+ document.getElementById("estadoReporteTarea").value = tarea.Estado_Asignacion;
 
   // ==============================
   // 🔥 ACTIVIDAD RECIENTE
@@ -510,6 +538,7 @@ if (fila && fila.dataset.id) {
 
 function llenarPanelTarea(asignacion) {
 
+    console.log(asignacion);
   const titulo = document.getElementById("tituloPanel");
   if (titulo) {
     titulo.textContent = asignacion.nombre_tarea;
@@ -519,7 +548,7 @@ function llenarPanelTarea(asignacion) {
   if (idAsignacionInput) {
     idAsignacionInput.value = asignacion.id_Asignacion;
   }
-
+console.log("Input idAsignacion cargado:", idAsignacionInput?.value);
   const estado = document.getElementById("estadoReporteTarea");
   if (estado) {
     estado.value = asignacion.Estado_Asignacion;
@@ -556,13 +585,11 @@ if (estadoHumano) {
 const btnEvidencia = document.getElementById("btnSolicitarEvidencia");
 
 if (btnEvidencia) {
-  const horas = calcularHoras(asignacion.Fecha_Asignacion);
+  const puedeSolicitarEvidencia =
+    asignacion.Estado_Asignacion?.trim() === "En Progreso";
 
-  if (horas >= 24 && asignacion.Estado_Asignacion !== "Completada") {
-    btnEvidencia.style.display = "block";
-  } else {
-    btnEvidencia.style.display = "none";
-  }
+  btnEvidencia.style.display =
+    puedeSolicitarEvidencia ? "block" : "none";
 }
 
 };
@@ -712,12 +739,19 @@ function aplicarFiltros() {
   }
 
   // 🔵 FILTRO TEXTO (si lo usas)
-  if (texto) {
-    data = data.filter(t =>
+if (texto) {
+
+  data = data.filter(t => {
+
+    const nombreCompleto =
+      `${t.nombre_empleado} ${t.apellido_empleado}`.toLowerCase();
+
+    return (
       t.nombre_tarea.toLowerCase().includes(texto) ||
-      t.nombre_empleado.toLowerCase().includes(texto)
+      nombreCompleto.includes(texto)
     );
-  }
+  });
+}
 
   // 🔥 FILTRO FECHA (nuevo)
   if (fecha) {
@@ -758,8 +792,13 @@ if (btnInline) {
   });
 }
 
-  renderTabla(data);
-  actualizarResumen(data);
+asignacionesFiltradas = [...data];
+
+paginaActual = 1;
+
+cargarPagina(paginaActual);
+
+cargarResumenDashboard();
 }
 
 
@@ -767,6 +806,8 @@ function resetFiltros() {
   document.getElementById("filtroEstadoMisTareas").value = "";
   document.getElementById("filtroFechaMisTareas").value = "";
   document.getElementById("busquedaNombre").value = "";
+
+  paginaActual = 1;
 
   aplicarFiltros();
 }
@@ -801,7 +842,7 @@ function verEvidencias(idAsignacion) {
       mostrarEvidencias(data);
     })
     .catch(err => console.error(err));
-}fetch(`../backend/asignacionesBack/obtener_historial.php?id_asignacion=${idAsignacion}`)
+}
 
 function cargarHistorial(id) {
   fetch(`../backend/asignacionesBack/obtener_historial.php?id_asignacion=${id}`)
@@ -1113,6 +1154,22 @@ function cargarOperarios(nombreActual = null) {
     })
     .catch(err => console.error(err));
 }
+document.getElementById("buscarEmpleado")?.addEventListener("input", function () {
+
+  const filtro = this.value.toLowerCase();
+  const select = document.getElementById("selectEmpleado");
+
+  Array.from(select.options).forEach(option => {
+
+    const texto = option.textContent.toLowerCase();
+
+    if (texto.includes(filtro)) {
+      option.style.display = "";
+    } else {
+      option.style.display = "none";
+    }
+  });
+});
 
 function confirmarReasignacion() {
 
@@ -1160,7 +1217,11 @@ if (!data.success) {
   return;
 }
 
-mostrarMensaje("✅ Tarea asignada correctamente");
+mostrarMensaje(
+  modo === "asignar"
+    ? "✅ Tarea asignada correctamente"
+    : "✅ Tarea reasignada correctamente"
+);
 
   cerrarModalReasignar();
   cargarAsignacionesAdmin();

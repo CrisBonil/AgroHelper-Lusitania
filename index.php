@@ -7,7 +7,7 @@
 <body>
   <main class="login-container">
     <!-- BOTÓN CENTRADO -->
-    <button id="btingresar" class="btn-ingresar-inicial">Ingresar</button>
+    <button id="btingresar" class="btn-ingresar-inicial">Ingresar</button> 
     
     <!-- Toro silueta -->
     <img src="/ProyectoAgroHelperLusitania/imgs/ToroAgroHelperaMARILLO.png"  id="torosilueta" alt="Toro">
@@ -19,7 +19,8 @@
       <br></p>
       <form>
         <input class="campoPersona" type="text" placeholder="Usuario">
-        <input class="campoPersona" type="password" placeholder="Contraseña">
+        <input class="campoPersona" type="password" placeholder="Contraseña" >
+        <div id="noAcceso" style="display:none;">El Usuario o la Contraseña son incorrectos</div>
         <button type="submit">🚀 Acceder</button>
         <p style="color: white;">¿Olvidaste tu Contraseña?</p>
       </form>

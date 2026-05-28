@@ -1,81 +1,88 @@
 document.addEventListener('DOMContentLoaded', () => {
+  console.log("🔥 LOGIN JS CARGADO");
   const btnIngresar = document.getElementById('btingresar');
   const toro = document.getElementById('torosilueta');
   const loginBox = document.getElementById('loginbox');
-  const formLogin = loginBox.querySelector('form');
+  const formLogin = document.querySelector('form');
   const inputs = loginBox.querySelectorAll('input');
-  
-  // 1. ANIMACIÓN INICIAL
-  btnIngresar.onclick = () => {
-    console.log('🔥 Click inicial');
-    btnIngresar.remove();
-    
-    document.body.classList.add('fade-bg');
-    setTimeout(() => toro.classList.add('visible'), 500);
-    setTimeout(() => loginBox.classList.add('visible'), 1800);
-  };
+  const errorMsg = document.getElementById("noAcceso");
 
-  // 2. SHAKE + VALIDACIÓN + ROJO 
-  formLogin.onsubmit = async (e) => {
-    e.preventDefault();
-    
-    const usuario = inputs[0].value.trim();
-    const pass = inputs[1].value.trim();
-    
-   if(usuario && pass) {
+  // ANIMACIÓN INICIAL
+btnIngresar.onclick = () => {
+  btnIngresar.remove();
+
+  document.body.classList.add('fade-bg');
+
+  setTimeout(() => {
+    toro.classList.add('visible');
+  },  20);
+
+  setTimeout(() => {
+    loginBox.classList.add('visible');
+  }, 80);
+};
+
+  // LOGIN
+formLogin.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  console.log("🟢 SUBMIT CAPTURADO");
 
   try {
+
     const resp = await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/login.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        username: usuario,
-        password: pass
+        username: inputs[0].value.trim(),
+        password: inputs[1].value.trim()
       })
     });
 
-    const data = await resp.json();
+const data = await resp.json();
+
+console.log("LOGIN DATA:", data);
 
 if (data.success) {
-  if (data.rol == 6) {
-    window.location.href = '/ProyectoAgroHelperLusitania/pantallaPrincipal/indexAdmin.php';
-  } else {
-    window.location.href = '/ProyectoAgroHelperLusitania/pantallaPrincipal/index.php';
-  }
-} else {
-      mostrarError(data.message);
-      console.log("el error es:",  data);
-      
-    }
 
-  } catch(error){
-    console.error("Error en login:", error);
-  }
-
-}
-
-  
-  // SHAKE
-  loginBox.classList.add('login-error');
-  setTimeout(() => loginBox.classList.remove('login-error'), 500);
-  
-  inputs[0].focus();
-}
-
-function mostrarError(msg){
-  loginBox.classList.add('login-error');
-
-  inputs.forEach(input => {
-    input.classList.add('inputError');
-    input.value = '';
-  });
+  console.log("LOGIN DATA:", data);
 
   setTimeout(() => {
-    loginBox.classList.remove('login-error');
-  }, 500);
+    window.location.href =
+      data.rol == 6
+        ? "/ProyectoAgroHelperLusitania/pantallaPrincipal/indexAdmin.php"
+        : "/ProyectoAgroHelperLusitania/pantallaPrincipal/index.php";
+  }
+);
 
-  console.log(msg);
 }
 
-  });
+else {
+      mostrarError(data.message);
+    }
 
+  } catch (error) {
+    console.error("Error en login:", error);
+    mostrarError("Error de conexión");
+  }
+
+});
+
+  function mostrarError(msg) {
+    loginBox.classList.add('login-error');
+
+    inputs.forEach(input => {
+      input.classList.add('inputError');
+      input.value = '';
+    });
+
+    errorMsg.style.display = "block";
+    errorMsg.textContent = msg;
+
+    setTimeout(() => {
+      loginBox.classList.remove('login-error');
+    }, 500);
+  }
+
+ 
+});

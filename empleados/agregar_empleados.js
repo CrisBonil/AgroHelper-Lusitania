@@ -41,12 +41,68 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3000);
     }
 
+const form = document.querySelector("form");
+const campos = document.querySelectorAll(".campoPersona");
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
+// =============================
+// VALIDACION SUBMIT
+// =============================
+if (form) {
+    form.addEventListener("submit", (e) => {
 
-    await fetch('/ProyectoAgroHelperLusitania/backend/loginBack/logout.php');
+        let valido = true;
 
-    window.location.href = '/ProyectoAgroHelperLusitania/index.php';
+        campos.forEach(campo => {
+
+            limpiarError(campo);
+
+            // excluir file
+            if (campo.type === "file") return;
+
+            // validar vacíos
+            if (!campo.value || !campo.value.trim()) {
+                marcarError(campo, "Este campo es obligatorio");
+                valido = false;
+            }
+        });
+
+        if (!valido) {
+            e.preventDefault();
+            showMessage("Completa los campos obligatorios", "warning");
+        }
     });
+}
+
+// =============================
+// LIMPIAR ERROR AL ESCRIBIR
+// =============================
+campos.forEach(campo => {
+    campo.addEventListener("input", () => {
+        if (campo.value.trim()) {
+            limpiarError(campo);
+        }
+    });
+});
+
+
 
 });
+
+function marcarError(input, mensaje) {
+    input.classList.add("inputError");
+
+    // guardar placeholder original
+    if (!input.dataset.placeholderOriginal) {
+        input.dataset.placeholderOriginal = input.placeholder;
+    }
+
+    input.value = "";
+    input.placeholder = mensaje;
+}
+function limpiarError(input) {
+    input.classList.remove("inputError");
+
+    if (input.dataset.placeholderOriginal !== undefined) {
+        input.placeholder = input.dataset.placeholderOriginal;
+    }
+}
