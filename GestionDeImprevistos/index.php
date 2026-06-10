@@ -209,6 +209,7 @@ requireAdmin();
 
   <div id="mensajesGlobales"></div>
   <script src="/Informes/modo-tema.js"></script>
+  <script src="../js/auth.js"></script>
   <!-- Luego: gestion-imprevistos.js para manejar lógica y conexión con tareas -->
 </body>
-</html>
+</html> 
