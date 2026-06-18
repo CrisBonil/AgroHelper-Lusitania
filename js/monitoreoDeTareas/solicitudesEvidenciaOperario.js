@@ -22,10 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cargarSesion().then(() => {
 
-        if (!window._accesoRegistrado) {
-            window._accesoRegistrado = true;
-            registrarAccesoModulo();
-        }
 
         cargarSolicitudes();
 
@@ -140,6 +136,14 @@ if (!idEmpleado) {
 
     // 👇 DESPUÉS de esto puedes usarla
     if (data.success && Array.isArray(data.data)) {
+
+
+        if (data.data.length > 0 && !window._vistoRegistrado) {
+
+    window._vistoRegistrado = true;
+
+    registrarAccesoModulo();
+}
         const hayNotificaciones = data.data.length > 0;
         window._hayNotificaciones = hayNotificaciones;
 

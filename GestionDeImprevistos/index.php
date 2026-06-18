@@ -16,7 +16,7 @@ requireAdmin();
     <!-- HEADER -->
     <header id="topbar">
       <div class="app-header-left">
-        <img class="logoImg" id="logoImg" src="/imgs/homeReal.svg" alt="logo">
+        <img class="logoImg" id="logoImg" src="../imgs/homeReal.svg" alt="logo">
       </div>
 
       <nav class="main-nav">

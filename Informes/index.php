@@ -149,6 +149,6 @@ requireAdmin();
     </section>
   </main>
 
-  <!-- Aquí luego puedes enganchar tu JS para mostrar/ocultar secciones, generar PDF, etc. -->
+ <script src="../js/auth.js"></script>
 </body>
 </html>

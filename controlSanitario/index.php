@@ -91,4 +91,5 @@ requireAdmin();
       </div>
 <script src="/js/principal.js"></script>
 <Script src="/Informes/modo-tema.js"></Script>
+<script src="../js/auth.js"></script>
 </body>

@@ -152,6 +152,7 @@ requireAdmin();
     <script src="../js/tareasJS/modificar_tarea.js"></script>
     <script src="../Informes/modo-tema.js"></script>
     <script src="../js/notifications.js"></script>
+    <script src="../js/auth.js"></script>
     
 </body>
 </html>

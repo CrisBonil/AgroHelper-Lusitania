@@ -30,7 +30,7 @@ requireAdmin();
         <p>Gestión de personal</p>
       </a>
       
-      <a href="../Inventario/index.php" class="menu-item inventario">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item inventario">
         <div class="icon">📦</div>
         <h3>Inventario</h3>
         <p>Insumos y materiales</p>
@@ -42,7 +42,7 @@ requireAdmin();
         <p>Gestion de los animales</p>
       </a>
       
-      <a href="../Informes/index.php" class="menu-item reportes">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item reportes">
         <div class="icon">📥</div>
         <h3>Reportes</h3>
         <p>Informes mensuales</p>
@@ -54,7 +54,7 @@ requireAdmin();
         <p>Usuarios del sistema</p>
       </a>
 
-      <a href="../AccesoColaborativo/index.php" class="menu-item empleados">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item empleados">
         <div class="icon">🤝</div>
         <h3>Colaborativo</h3>
         <p>Actividades de Equipo</p>
@@ -66,13 +66,13 @@ requireAdmin();
         <p>Datos en tiempo real</p>
       </a>
 
-      <a href="../controlSanitario/index.php" class="menu-item empleados">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item empleados">
         <div class="icon">🩺</div>
         <h3>Control Sanitario</h3>
         <p>Cuidados Animales</p>
       </a>
 
-      <a href="../adaptabilidadClimatica/index.php" class="menu-item empleados">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item empleados">
         <div class="icon">🌡️</div>
         <h3>Climatico</h3>
         <p>Condiciones Climaticas</p>
@@ -84,7 +84,7 @@ requireAdmin();
         <p>Gestión de Actividades</p>
       </a>
 
-      <a href="../GestionDeImprevistos/index.php" class="menu-item empleados">
+      <a href="../moduloEnConstruccion/index.php" class="menu-item empleados">
         <div class="icon">🚨</div>
         <h3>Imprevistos</h3>
         <p>Manejo de Imprevistos</p>

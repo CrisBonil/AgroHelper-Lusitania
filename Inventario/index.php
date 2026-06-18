@@ -146,6 +146,7 @@ requireAdmin();
 
   <div id="mensajesGlobales"></div>
   <script src="/Informes/modo-tema.js"></script>
+  <script src="../js/auth.js"></script>
   <!-- Aquí luego conectas inventario.js para filtros, CRUD, etc. -->
 </body>
 </html>

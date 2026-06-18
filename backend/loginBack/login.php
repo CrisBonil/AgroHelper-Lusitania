@@ -16,7 +16,8 @@ if(empty($username) || empty($password)){
 $sql = "SELECT u.*, e.nombres, e.apellidos
         FROM usuarios u
         INNER JOIN empleados e ON u.id_empleado = e.id_empleado
-        WHERE u.Username = ?";
+        WHERE u.Username = ?
+        AND u.estado = 'Activo'";
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("s", $username);
 $stmt->execute();

@@ -78,6 +78,6 @@ requireAdmin();
     <script src="../js/ganadoJS/mostrar_ganado.js"></script>
     <script src="../Informes/modo-tema.js"></script>
     <script src="../js/notifications.js"></script>
-    
+    <script src="../js/auth.js"></script>
 </body>
 </html>

@@ -212,16 +212,8 @@ requireAdmin();
 
   <div id="mensajesGlobales"></div>
   <script src="/Informes/modo-tema.js"></script>
+  <script src="../js/auth.js"></script>
   <!-- Aquí luego conectarás acceso-colaborativo.js para manejar tareas, estados y evidencias -->
 </body>
 </html>
 
-
-$Nidentificacion = $_POST["Nidentificacion"];
-$fechaDeNacimiento = $_POST["fechaDeNacimiento"];
-$EMail = $_POST["EMail"];
-$numeroDeHijos = $_POST["numeroDeHijos"];
-$ciudadDeOrigen = $_POST["ciudadDeOrigen"];
-$salario = $_POST["salario"];
-$foto = $_POST["foto"];
-$tipo_rol = $_POST["tipo_rol"];

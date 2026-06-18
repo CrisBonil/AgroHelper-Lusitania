@@ -23,7 +23,7 @@ requireAdmin();
       <nav class="main-nav">
         <a href="../pantallaPrincipal/index.php">Atrás</a>
         <a href="../Inventario/index.php">Inventario</a>
-        <a href="../empleados/agregar_empleados.php" class="active">Agregar Empleados</a>
+        <a href="../empleados/agregar_empleados.php" class="active">Agregar Ususarios</a>
         <a href="../Informes/index.php">Informes</a>
       </nav>
 
@@ -124,6 +124,7 @@ requireAdmin();
 <script src="../js/global.js"></script>
 <script src="../js/usuariosJS/index.js"></script>
 <script src="../Informes/modo-tema.js"></script>
+<script src="../js/auth.js"></script>
 
 </body>
 </html>

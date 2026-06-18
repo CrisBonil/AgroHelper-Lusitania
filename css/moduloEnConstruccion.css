@@ -1,0 +1,65 @@
+body.modo-oscuro {
+    margin: 0;
+    min-height: 100vh;
+
+    background-image: url("../imgs/moduloEnConstruccion.png") !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#topbar {
+    position: relative;
+}
+
+#topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+
+    width: 100%;
+    height: 100px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(236, 182, 7, 0.8) 0%,
+        rgba(236, 182, 7, 0.4) 30%,
+        rgba(236, 182, 7, 0.15) 60%,
+        transparent 100%
+    );
+
+    animation: luzConstruccion 2.5s infinite;
+    pointer-events: none;
+}
+
+@keyframes luzConstruccion {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0.2;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0.4;
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 0.3;
+    }
+}

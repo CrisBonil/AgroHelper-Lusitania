@@ -139,6 +139,6 @@ if(isset($_GET["mensaje"])){
     <script src="../js/tareasJS/crear_tarea.js"></script> 
     <script src="../Informes/modo-tema.js"></script>
     <script src="../js/notifications.js"></script>
-    
+    <script src="../js/auth.js"></script>
 </body>
 </html>
